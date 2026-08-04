@@ -1,0 +1,131 @@
+  seed 0 finetune       ACC 0.5505 FGT 0.4680  (14s)
+  seed 0 Tp0.25-10000   ACC 0.6646 FGT 0.2581  (20s)
+  seed 0 Tp0.5-10000    ACC 0.6674 FGT 0.2557  (18s)
+  seed 0 Tp1-10000      ACC 0.6383 FGT 0.3283  (16s)
+  seed 0 Tp2-10000      ACC 0.5347 FGT 0.4877  (16s)
+  seed 0 Trank-10000    ACC 0.6645 FGT 0.2553  (22s)
+  seed 0 Tp0.25-30000   ACC 0.6936 FGT 0.1384  (19s)
+  seed 0 Tp0.5-30000    ACC 0.6867 FGT 0.1700  (22s)
+  seed 0 Tp1-30000      ACC 0.6752 FGT 0.2485  (20s)
+  seed 0 Tp2-30000      ACC 0.5381 FGT 0.4812  (17s)
+  seed 0 Trank-30000    ACC 0.6813 FGT 0.1536  (16s)
+  seed 0 Tp0.25-100000  ACC 0.6271 FGT 0.0728  (14s)
+  seed 0 Tp0.5-100000   ACC 0.6724 FGT 0.0788  (16s)
+  seed 0 Tp1-100000     ACC 0.7228 FGT 0.1371  (16s)
+  seed 0 Tp2-100000     ACC 0.5498 FGT 0.4640  (14s)
+  seed 0 Trank-100000   ACC 0.6281 FGT 0.0505  (16s)
+  seed 0 Tp0.25-300000  ACC 0.5442 FGT 0.0124  (15s)
+  seed 0 Tp0.5-300000   ACC 0.6130 FGT 0.0976  (17s)
+  seed 0 Tp1-300000     ACC 0.7044 FGT 0.0686  (17s)
+  seed 0 Tp2-300000     ACC 0.5634 FGT 0.4436  (14s)
+  seed 0 Trank-300000   ACC 0.5378 FGT 0.0133  (15s)
+  seed 1 finetune       ACC 0.5576 FGT 0.4455  (11s)
+  seed 1 Tp0.25-10000   ACC 0.7044 FGT 0.1539  (15s)
+  seed 1 Tp0.5-10000    ACC 0.7078 FGT 0.1623  (15s)
+  seed 1 Tp1-10000      ACC 0.6481 FGT 0.2952  (26s)
+  seed 1 Tp2-10000      ACC 0.5817 FGT 0.4149  (18s)
+  seed 1 Trank-10000    ACC 0.6956 FGT 0.1565  (17s)
+  seed 1 Tp0.25-30000   ACC 0.6780 FGT 0.0712  (17s)
+  seed 1 Tp0.5-30000    ACC 0.6909 FGT 0.1015  (17s)
+  seed 1 Tp1-30000      ACC 0.6596 FGT 0.2536  (16s)
+  seed 1 Tp2-30000      ACC 0.5793 FGT 0.4187  (16s)
+  seed 1 Trank-30000    ACC 0.6424 FGT 0.0981  (18s)
+  seed 1 Tp0.25-100000  ACC 0.5780 FGT 0.0568  (18s)
+  seed 1 Tp0.5-100000   ACC 0.6596 FGT 0.0647  (18s)
+  seed 1 Tp1-100000     ACC 0.7230 FGT 0.1064  (18s)
+  seed 1 Tp2-100000     ACC 0.5934 FGT 0.4009  (19s)
+  seed 1 Trank-100000   ACC 0.5821 FGT 0.0409  (19s)
+  seed 1 Tp0.25-300000  ACC 0.4976 FGT 0.0524  (17s)
+  seed 1 Tp0.5-300000   ACC 0.6180 FGT 0.0567  (22s)
+  seed 1 Tp1-300000     ACC 0.6701 FGT 0.0906  (18s)
+  seed 1 Tp2-300000     ACC 0.6027 FGT 0.3862  (17s)
+  seed 1 Trank-300000   ACC 0.5117 FGT 0.0123  (19s)
+  seed 2 finetune       ACC 0.5661 FGT 0.4382  (11s)
+  seed 2 Tp0.25-10000   ACC 0.6748 FGT 0.2105  (18s)
+  seed 2 Tp0.5-10000    ACC 0.6737 FGT 0.2161  (17s)
+  seed 2 Tp1-10000      ACC 0.6548 FGT 0.2985  (17s)
+  seed 2 Tp2-10000      ACC 0.5767 FGT 0.4350  (20s)
+  seed 2 Trank-10000    ACC 0.6656 FGT 0.2148  (16s)
+  seed 2 Tp0.25-30000   ACC 0.6837 FGT 0.1158  (21s)
+  seed 2 Tp0.5-30000    ACC 0.6951 FGT 0.1181  (15s)
+  seed 2 Tp1-30000      ACC 0.6565 FGT 0.2513  (17s)
+  seed 2 Tp2-30000      ACC 0.5911 FGT 0.4174  (15s)
+  seed 2 Trank-30000    ACC 0.6562 FGT 0.1237  (16s)
+  seed 2 Tp0.25-100000  ACC 0.6228 FGT 0.0706  (14s)
+  seed 2 Tp0.5-100000   ACC 0.6686 FGT 0.0905  (14s)
+  seed 2 Tp1-100000     ACC 0.6388 FGT 0.2130  (12s)
+  seed 2 Tp2-100000     ACC 0.5889 FGT 0.4185  (14s)
+  seed 2 Trank-100000   ACC 0.5864 FGT 0.0669  (21s)
+  seed 2 Tp0.25-300000  ACC 0.6228 FGT 0.0311  (21s)
+  seed 2 Tp0.5-300000   ACC 0.5983 FGT 0.0245  (16s)
+  seed 2 Tp1-300000     ACC 0.6713 FGT 0.1488  (18s)
+  seed 2 Tp2-300000     ACC 0.6066 FGT 0.3945  (20s)
+  seed 2 Trank-300000   ACC 0.5273 FGT 0.0171  (18s)
+  seed 3 finetune       ACC 0.5588 FGT 0.4599  (13s)
+  seed 3 Tp0.25-10000   ACC 0.6134 FGT 0.2932  (19s)
+  seed 3 Tp0.5-10000    ACC 0.6228 FGT 0.2936  (18s)
+  seed 3 Tp1-10000      ACC 0.6354 FGT 0.3381  (30s)
+  seed 3 Tp2-10000      ACC 0.5525 FGT 0.4664  (25s)
+  seed 3 Trank-10000    ACC 0.6171 FGT 0.2905  (46s)
+  seed 3 Tp0.25-30000   ACC 0.6588 FGT 0.1404  (47s)
+  seed 3 Tp0.5-30000    ACC 0.6792 FGT 0.1262  (17s)
+  seed 3 Tp1-30000      ACC 0.6157 FGT 0.3137  (20s)
+  seed 3 Tp2-30000      ACC 0.5504 FGT 0.4692  (19s)
+  seed 3 Trank-30000    ACC 0.6480 FGT 0.1596  (22s)
+  seed 3 Tp0.25-100000  ACC 0.6211 FGT 0.0405  (18s)
+  seed 3 Tp0.5-100000   ACC 0.6533 FGT 0.0641  (22s)
+  seed 3 Tp1-100000     ACC 0.6651 FGT 0.1871  (11s)
+  seed 3 Tp2-100000     ACC 0.5621 FGT 0.4537  (12s)
+  seed 3 Trank-100000   ACC 0.6115 FGT 0.0447  (12s)
+  seed 3 Tp0.25-300000  ACC 0.5626 FGT 0.0083  (13s)
+  seed 3 Tp0.5-300000   ACC 0.5892 FGT 0.0191  (10s)
+  seed 3 Tp1-300000     ACC 0.6634 FGT 0.1115  (11s)
+  seed 3 Tp2-300000     ACC 0.5802 FGT 0.4306  (16s)
+  seed 3 Trank-300000   ACC 0.5345 FGT 0.0064  (11s)
+  seed 4 finetune       ACC 0.5697 FGT 0.4465  (13s)
+  seed 4 Tp0.25-10000   ACC 0.7006 FGT 0.2029  (14s)
+  seed 4 Tp0.5-10000    ACC 0.6994 FGT 0.2098  (12s)
+  seed 4 Tp1-10000      ACC 0.6351 FGT 0.3290  (11s)
+  seed 4 Tp2-10000      ACC 0.5584 FGT 0.4585  (11s)
+  seed 4 Trank-10000    ACC 0.6886 FGT 0.2176  (10s)
+  seed 4 Tp0.25-30000   ACC 0.6974 FGT 0.1202  (9s)
+  seed 4 Tp0.5-30000    ACC 0.7166 FGT 0.1107  (9s)
+  seed 4 Tp1-30000      ACC 0.6831 FGT 0.2376  (9s)
+  seed 4 Tp2-30000      ACC 0.5643 FGT 0.4521  (8s)
+  seed 4 Trank-30000    ACC 0.6674 FGT 0.1351  (10s)
+  seed 4 Tp0.25-100000  ACC 0.6686 FGT 0.0648  (9s)
+  seed 4 Tp0.5-100000   ACC 0.6255 FGT 0.1084  (10s)
+  seed 4 Tp1-100000     ACC 0.7155 FGT 0.1354  (8s)
+  seed 4 Tp2-100000     ACC 0.5720 FGT 0.4422  (10s)
+  seed 4 Trank-100000   ACC 0.6239 FGT 0.0578  (9s)
+  seed 4 Tp0.25-300000  ACC 0.6360 FGT 0.0466  (10s)
+  seed 4 Tp0.5-300000   ACC 0.6520 FGT 0.0568  (9s)
+  seed 4 Tp1-300000     ACC 0.6794 FGT 0.1353  (10s)
+  seed 4 Tp2-300000     ACC 0.5857 FGT 0.4214  (10s)
+  seed 4 Trank-300000   ACC 0.5370 FGT 0.0207  (10s)
+
+=== rotated-MNIST, depth 4, 5 seeds, 1 epochs/task ===
+method                       ACC              FGT
+finetune        0.5605 +/- 0.0076   0.4516 +/- 0.0120
+Tp0.25-10000    0.6716 +/- 0.0366   0.2237 +/- 0.0536
+Tp0.5-10000     0.6742 +/- 0.0334   0.2275 +/- 0.0496
+Tp1-10000       0.6424 +/- 0.0087   0.3178 +/- 0.0195
+Tp2-10000       0.5608 +/- 0.0190   0.4525 +/- 0.0283
+Trank-10000     0.6663 +/- 0.0308   0.2269 +/- 0.0501
+Tp0.25-30000    0.6823 +/- 0.0152   0.1172 +/- 0.0279
+Tp0.5-30000     0.6937 +/- 0.0141   0.1253 +/- 0.0266
+Tp1-30000       0.6580 +/- 0.0261   0.2610 +/- 0.0301
+Tp2-30000       0.5646 +/- 0.0213   0.4477 +/- 0.0290
+Trank-30000     0.6591 +/- 0.0156   0.1340 +/- 0.0247
+Tp0.25-100000   0.6236 +/- 0.0321   0.0611 +/- 0.0131
+Tp0.5-100000    0.6559 +/- 0.0186   0.0813 +/- 0.0187
+Tp1-100000      0.6931 +/- 0.0388   0.1558 +/- 0.0431
+Tp2-100000      0.5732 +/- 0.0182   0.4359 +/- 0.0258
+Trank-100000    0.6064 +/- 0.0212   0.0522 +/- 0.0104
+Tp0.25-300000   0.5726 +/- 0.0572   0.0302 +/- 0.0197
+Tp0.5-300000    0.6141 +/- 0.0241   0.0510 +/- 0.0315
+Tp1-300000      0.6778 +/- 0.0159   0.1110 +/- 0.0325
+Tp2-300000      0.5877 +/- 0.0175   0.4152 +/- 0.0243
+Trank-300000    0.5296 +/- 0.0108   0.0140 +/- 0.0054
+
+wrote results_transform_coarse.json

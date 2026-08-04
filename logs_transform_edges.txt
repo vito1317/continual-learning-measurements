@@ -1,0 +1,41 @@
+  seed 0 Trank-1000     ACC 0.5668 FGT 0.4360  (5s)
+  seed 0 Trank-3000     ACC 0.6382 FGT 0.3296  (9s)
+  seed 0 Tp2-1000000    ACC 0.6066 FGT 0.3814  (9s)
+  seed 0 Tp2-3000000    ACC 0.6249 FGT 0.3438  (10s)
+  seed 0 Tp2-10000000   ACC 0.6578 FGT 0.2791  (10s)
+  seed 0 Tp0.5-50000    ACC 0.6943 FGT 0.1152  (10s)
+  seed 1 Trank-1000     ACC 0.6128 FGT 0.3577  (11s)
+  seed 1 Trank-3000     ACC 0.6462 FGT 0.2836  (11s)
+  seed 1 Tp2-1000000    ACC 0.6089 FGT 0.3741  (11s)
+  seed 1 Tp2-3000000    ACC 0.6251 FGT 0.3403  (12s)
+  seed 1 Tp2-10000000   ACC 0.6339 FGT 0.3194  (12s)
+  seed 1 Tp0.5-50000    ACC 0.6798 FGT 0.0787  (12s)
+  seed 2 Trank-1000     ACC 0.6364 FGT 0.3481  (13s)
+  seed 2 Trank-3000     ACC 0.6532 FGT 0.2960  (12s)
+  seed 2 Tp2-1000000    ACC 0.6275 FGT 0.3636  (12s)
+  seed 2 Tp2-3000000    ACC 0.6285 FGT 0.3518  (11s)
+  seed 2 Tp2-10000000   ACC 0.6418 FGT 0.3155  (13s)
+  seed 2 Tp0.5-50000    ACC 0.6770 FGT 0.1299  (12s)
+  seed 3 Trank-1000     ACC 0.5930 FGT 0.4088  (12s)
+  seed 3 Trank-3000     ACC 0.6212 FGT 0.3553  (15s)
+  seed 3 Tp2-1000000    ACC 0.5913 FGT 0.4078  (13s)
+  seed 3 Tp2-3000000    ACC 0.6331 FGT 0.3473  (12s)
+  seed 3 Tp2-10000000   ACC 0.6213 FGT 0.3376  (11s)
+  seed 3 Tp0.5-50000    ACC 0.6895 FGT 0.0909  (11s)
+  seed 4 Trank-1000     ACC 0.6038 FGT 0.3926  (13s)
+  seed 4 Trank-3000     ACC 0.6190 FGT 0.3487  (11s)
+  seed 4 Tp2-1000000    ACC 0.6019 FGT 0.3922  (9s)
+  seed 4 Tp2-3000000    ACC 0.6136 FGT 0.3618  (9s)
+  seed 4 Tp2-10000000   ACC 0.6358 FGT 0.3189  (8s)
+  seed 4 Tp0.5-50000    ACC 0.6764 FGT 0.1166  (8s)
+
+=== rotated-MNIST, depth 4, 5 seeds, 1 epochs/task ===
+method                       ACC              FGT
+Trank-1000      0.6025 +/- 0.0256   0.3886 +/- 0.0363
+Trank-3000      0.6356 +/- 0.0151   0.3226 +/- 0.0317
+Tp2-1000000     0.6072 +/- 0.0132   0.3838 +/- 0.0170
+Tp2-3000000     0.6250 +/- 0.0072   0.3490 +/- 0.0083
+Tp2-10000000    0.6381 +/- 0.0133   0.3141 +/- 0.0214
+Tp0.5-50000     0.6834 +/- 0.0081   0.1062 +/- 0.0209
+
+wrote results_transform_edges.json

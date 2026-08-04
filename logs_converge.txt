@@ -1,0 +1,30 @@
+
+=== 1 epoch(s)/task, n=18 ===
+  old-task train loss at boundary : 0.2499
+  ||grad|| at boundary            : 1.3601
+  mean g.dth                      : -0.2159
+  mean 1/2 dth^T H dth            : +0.4363
+  |lin| / |quad/2|                : 0.48
+  true forgetting (dL)            : +0.2668
+  corr(quadratic only, true)      : +0.156   median pred/true 1.41
+  corr(full 2nd order, true)      : +0.311   median pred/true 0.80
+
+=== 3 epoch(s)/task, n=18 ===
+  old-task train loss at boundary : 0.0920
+  ||grad|| at boundary            : 0.9996
+  mean g.dth                      : -0.1365
+  mean 1/2 dth^T H dth            : +0.3863
+  |lin| / |quad/2|                : 0.34
+  true forgetting (dL)            : +0.3735
+  corr(quadratic only, true)      : -0.039   median pred/true 0.90
+  corr(full 2nd order, true)      : +0.093   median pred/true 0.58
+
+=== 10 epoch(s)/task, n=18 ===
+  old-task train loss at boundary : 0.0164
+  ||grad|| at boundary            : 0.3823
+  mean g.dth                      : -0.0542
+  mean 1/2 dth^T H dth            : +0.2400
+  |lin| / |quad/2|                : 0.22
+  true forgetting (dL)            : +0.5004
+  corr(quadratic only, true)      : +0.278   median pred/true 0.55
+  corr(full 2nd order, true)      : +0.300   median pred/true 0.40

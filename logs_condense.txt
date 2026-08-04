@@ -1,0 +1,49 @@
+  seed 0 ER-50          ACC 0.6876 FGT 0.2866  (23s)
+  seed 0 DC-50          ACC 0.6701 FGT 0.3145  (23s)
+  seed 0 ER-200         ACC 0.8088 FGT 0.1401  (27s)
+  seed 0 DC-200         ACC 0.6906 FGT 0.2919  (33s)
+  seed 1 ER-50          ACC 0.7133 FGT 0.2422  (63s)
+  seed 1 DC-50          ACC 0.6260 FGT 0.3617  (55s)
+  seed 1 ER-200         ACC 0.7528 FGT 0.2063  (74s)
+  seed 1 DC-200         ACC 0.6946 FGT 0.2729  (55s)
+  seed 2 ER-50          ACC 0.6977 FGT 0.2728  (58s)
+  seed 2 DC-50          ACC 0.6301 FGT 0.3569  (47s)
+  seed 2 ER-200         ACC 0.7875 FGT 0.1639  (50s)
+  seed 2 DC-200         ACC 0.6962 FGT 0.2814  (46s)
+  seed 3 ER-50          ACC 0.6716 FGT 0.3137  (53s)
+  seed 3 DC-50          ACC 0.6416 FGT 0.3551  (47s)
+  seed 3 ER-200         ACC 0.7997 FGT 0.1511  (62s)
+  seed 3 DC-200         ACC 0.6901 FGT 0.2884  (51s)
+  seed 4 ER-50          ACC 0.6745 FGT 0.3043  (56s)
+  seed 4 DC-50          ACC 0.6179 FGT 0.3796  (45s)
+  seed 4 ER-200         ACC 0.8006 FGT 0.1426  (55s)
+  seed 4 DC-200         ACC 0.6833 FGT 0.2967  (50s)
+  seed 5 ER-50          ACC 0.7142 FGT 0.2623  (55s)
+  seed 5 DC-50          ACC 0.6249 FGT 0.3762  (47s)
+  seed 5 ER-200         ACC 0.8136 FGT 0.1327  (59s)
+  seed 5 DC-200         ACC 0.7027 FGT 0.2762  (48s)
+  seed 6 ER-50          ACC 0.6858 FGT 0.2917  (53s)
+  seed 6 DC-50          ACC 0.6646 FGT 0.3203  (49s)
+  seed 6 ER-200         ACC 0.7934 FGT 0.1567  (48s)
+  seed 6 DC-200         ACC 0.6978 FGT 0.2695  (47s)
+  seed 7 ER-50          ACC 0.6913 FGT 0.2856  (49s)
+  seed 7 DC-50          ACC 0.6434 FGT 0.3488  (44s)
+  seed 7 ER-200         ACC 0.8092 FGT 0.1397  (56s)
+  seed 7 DC-200         ACC 0.6809 FGT 0.3004  (50s)
+  seed 8 ER-50          ACC 0.6932 FGT 0.2794  (44s)
+  seed 8 DC-50          ACC 0.6233 FGT 0.3801  (39s)
+  seed 8 ER-200         ACC 0.7955 FGT 0.1617  (32s)
+  seed 8 DC-200         ACC 0.6736 FGT 0.3120  (30s)
+  seed 9 ER-50          ACC 0.7240 FGT 0.2450  (33s)
+  seed 9 DC-50          ACC 0.6651 FGT 0.3212  (39s)
+  seed 9 ER-200         ACC 0.7924 FGT 0.1614  (38s)
+  seed 9 DC-200         ACC 0.7115 FGT 0.2635  (41s)
+
+=== rotated-MNIST, depth 4, 10 seeds, 1 epochs/task ===
+method                       ACC              FGT
+ER-50           0.6953 +/- 0.0172   0.2784 +/- 0.0234
+DC-50           0.6407 +/- 0.0195   0.3514 +/- 0.0250
+ER-200          0.7954 +/- 0.0171   0.1556 +/- 0.0209
+DC-200          0.6921 +/- 0.0110   0.2853 +/- 0.0153
+
+wrote results_condense.json

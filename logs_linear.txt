@@ -1,0 +1,29 @@
+seed 0: lin [-0.175, -0.137, -0.167, -0.211]  vertex_s [0.26, 0.18, 0.25, 0.31]
+seed 1: lin [-0.576, -0.468, -0.111, -0.188]  vertex_s [0.3, 0.28, 0.17, 0.26]
+seed 2: lin [-0.299, -0.171, -0.285, -0.145]  vertex_s [0.31, 0.2, 0.27, 0.21]
+seed 3: lin [-0.179, -0.131, -0.235, -0.2]  vertex_s [0.22, 0.28, 0.3, 0.24]
+seed 4: lin [-0.187, -0.157, -0.184, -0.161]  vertex_s [0.23, 0.22, 0.3, 0.26]
+seed 5: lin [-0.182, -0.136, -0.107, -0.207]  vertex_s [0.18, 0.26, 0.13, 0.24]
+seed 6: lin [-0.258, -0.152, -0.287, -0.08]  vertex_s [0.31, 0.23, 0.27, 0.14]
+seed 7: lin [-0.158, -0.154, -0.093, -0.073]  vertex_s [0.19, 0.19, 0.18, 0.17]
+seed 8: lin [-0.289, -0.151, -0.082, -0.106]  vertex_s [0.25, 0.22, 0.13, 0.2]
+seed 9: lin [-0.162, -0.146, -0.231, -0.057]  vertex_s [0.19, 0.28, 0.26, 0.13]
+
+=== 40 boundary instances ===
+
+1. Is the dropped linear term actually negligible?
+   mean g.dth              -0.1869
+   mean 1/2 dth^T H dth    +0.3943
+   mean |lin| / |quad/2|   0.46
+   instances with lin < 0  40/40
+
+2. Does restoring it predict forgetting?
+   quadratic only  1/2 dth^T H dth            corr +0.142   median pred/true   1.52
+   linear only     g.dth                      corr +0.030   median pred/true  -0.75
+   full 2nd order  g.dth + 1/2 dth^T H dth    corr +0.366   median pred/true   0.84
+
+3. Where does the implied vertex sit? (predicted from -lin/quad)
+   median 0.237   mean 0.230   IQR [0.191, 0.274]
+   (the measured loss curve bottoms out around s ~ 0.25-0.5)
+
+wrote results_linear_term.json

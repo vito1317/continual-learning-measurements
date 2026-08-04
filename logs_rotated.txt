@@ -1,0 +1,71 @@
+  seed 0 finetune       ACC 0.5655 FGT 0.4568  (16s)
+  seed 0 EWC            ACC 0.6025 FGT 0.4098  (16s)
+  seed 0 ER(500)        ACC 0.8578 FGT 0.0850  (101s)
+  seed 0 FBG            ACC 0.5685 FGT 0.4552  (34s)
+  seed 0 FBG(cont50)    ACC 0.5644 FGT 0.4608  (39s)
+  seed 0 FBG(cont10)    ACC 0.5679 FGT 0.4563  (40s)
+  seed 0 FBG+EWC        ACC 0.5917 FGT 0.4234  (36s)
+  seed 0 FBG(c50)+EWC   ACC 0.5917 FGT 0.4234  (34s)
+  seed 0 EWC(noGauge)   ACC 0.6025 FGT 0.4098  (27s)
+  seed 0 RandomGauge    ACC 0.5841 FGT 0.4381  (25s)
+  seed 0 NormGauge      ACC 0.5489 FGT 0.4802  (26s)
+  seed 1 finetune       ACC 0.5839 FGT 0.4359  (20s)
+  seed 1 EWC            ACC 0.6222 FGT 0.3818  (26s)
+  seed 1 ER(500)        ACC 0.8564 FGT 0.0801  (149s)
+  seed 1 FBG            ACC 0.5986 FGT 0.4154  (26s)
+  seed 1 FBG(cont50)    ACC 0.6011 FGT 0.4120  (37s)
+  seed 1 FBG(cont10)    ACC 0.5969 FGT 0.4167  (24s)
+  seed 1 FBG+EWC        ACC 0.6331 FGT 0.3693  (21s)
+  seed 1 FBG(c50)+EWC   ACC 0.6331 FGT 0.3693  (24s)
+  seed 1 EWC(noGauge)   ACC 0.6222 FGT 0.3818  (21s)
+  seed 1 RandomGauge    ACC 0.5696 FGT 0.4545  (22s)
+  seed 1 NormGauge      ACC 0.5908 FGT 0.4255  (25s)
+  seed 2 finetune       ACC 0.5865 FGT 0.4267  (17s)
+  seed 2 EWC            ACC 0.6155 FGT 0.3918  (21s)
+  seed 2 ER(500)        ACC 0.8538 FGT 0.0866  (103s)
+  seed 2 FBG            ACC 0.5785 FGT 0.4403  (19s)
+  seed 2 FBG(cont50)    ACC 0.5741 FGT 0.4456  (15s)
+  seed 2 FBG(cont10)    ACC 0.5798 FGT 0.4382  (17s)
+  seed 2 FBG+EWC        ACC 0.6161 FGT 0.3919  (17s)
+  seed 2 FBG(c50)+EWC   ACC 0.6161 FGT 0.3919  (16s)
+  seed 2 EWC(noGauge)   ACC 0.6155 FGT 0.3918  (17s)
+  seed 2 RandomGauge    ACC 0.5464 FGT 0.4828  (20s)
+  seed 2 NormGauge      ACC 0.5735 FGT 0.4472  (17s)
+  seed 3 finetune       ACC 0.5770 FGT 0.4397  (12s)
+  seed 3 EWC            ACC 0.6158 FGT 0.3937  (13s)
+  seed 3 ER(500)        ACC 0.8604 FGT 0.0799  (49s)
+  seed 3 FBG            ACC 0.5826 FGT 0.4390  (13s)
+  seed 3 FBG(cont50)    ACC 0.5801 FGT 0.4413  (16s)
+  seed 3 FBG(cont10)    ACC 0.5831 FGT 0.4385  (18s)
+  seed 3 FBG+EWC        ACC 0.6181 FGT 0.3931  (15s)
+  seed 3 FBG(c50)+EWC   ACC 0.6181 FGT 0.3931  (11s)
+  seed 3 EWC(noGauge)   ACC 0.6158 FGT 0.3937  (17s)
+  seed 3 RandomGauge    ACC 0.5692 FGT 0.4548  (17s)
+  seed 3 NormGauge      ACC 0.5660 FGT 0.4632  (19s)
+  seed 4 finetune       ACC 0.5778 FGT 0.4455  (13s)
+  seed 4 EWC            ACC 0.6214 FGT 0.3835  (17s)
+  seed 4 ER(500)        ACC 0.8580 FGT 0.0867  (63s)
+  seed 4 FBG            ACC 0.5926 FGT 0.4240  (16s)
+  seed 4 FBG(cont50)    ACC 0.5920 FGT 0.4251  (18s)
+  seed 4 FBG(cont10)    ACC 0.5945 FGT 0.4219  (19s)
+  seed 4 FBG+EWC        ACC 0.6206 FGT 0.3872  (18s)
+  seed 4 FBG(c50)+EWC   ACC 0.6206 FGT 0.3872  (17s)
+  seed 4 EWC(noGauge)   ACC 0.6214 FGT 0.3835  (17s)
+  seed 4 RandomGauge    ACC 0.5587 FGT 0.4682  (17s)
+  seed 4 NormGauge      ACC 0.5923 FGT 0.4282  (17s)
+
+=== rotated-MNIST, 5 seeds, 1 epochs/task ===
+method                       ACC              FGT
+finetune        0.5781 +/- 0.0081   0.4409 +/- 0.0112
+EWC             0.6155 +/- 0.0079   0.3921 +/- 0.0111
+ER(500)         0.8573 +/- 0.0024   0.0837 +/- 0.0034
+FBG             0.5842 +/- 0.0118   0.4348 +/- 0.0155
+FBG(cont50)     0.5824 +/- 0.0145   0.4370 +/- 0.0189
+FBG(cont10)     0.5845 +/- 0.0118   0.4343 +/- 0.0157
+FBG+EWC         0.6159 +/- 0.0151   0.3930 +/- 0.0195
+FBG(c50)+EWC    0.6159 +/- 0.0151   0.3930 +/- 0.0195
+EWC(noGauge)    0.6155 +/- 0.0079   0.3921 +/- 0.0111
+RandomGauge     0.5656 +/- 0.0140   0.4597 +/- 0.0168
+NormGauge       0.5743 +/- 0.0181   0.4489 +/- 0.0233
+
+wrote results_rotated.json

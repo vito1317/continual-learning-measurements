@@ -1,0 +1,62 @@
+sys:1: UserWarning: Full backward hook is firing when gradients are computed with respect to module outputs since no inputs require gradients. See https://docs.pytorch.org/docs/main/generated/torch.nn.Module.html#torch.nn.Module.register_full_backward_hook for more details.
+seed 0 b0: true dL +0.2162 (dacc +0.0717) | H +0.3498  F +0.4428  diagF +0.0030  unif +0.0055
+seed 0 b1: true dL +0.3064 (dacc +0.0734) | H +0.5244  F +0.6359  diagF +0.0028  unif +0.0040
+seed 0 b2: true dL +0.2326 (dacc +0.0632) | H +0.2772  F +0.3659  diagF +0.0022  unif +0.0027
+seed 0 b3: true dL +0.2224 (dacc +0.0764) | H +0.2677  F +0.3162  diagF +0.0022  unif +0.0027
+seed 1 b0: true dL +0.2530 (dacc +0.0637) | H +0.8562  F +1.2240  diagF +0.0038  unif +0.0069
+seed 1 b1: true dL +0.1200 (dacc +0.0342) | H +0.3458  F +0.3743  diagF +0.0025  unif +0.0031
+seed 1 b2: true dL +0.2891 (dacc +0.0778) | H +0.3458  F +0.2805  diagF +0.0019  unif +0.0021
+seed 1 b3: true dL +0.1978 (dacc +0.0576) | H +0.4323  F +0.4992  diagF +0.0025  unif +0.0026
+seed 2 b0: true dL +0.3034 (dacc +0.0729) | H +0.5756  F +0.7296  diagF +0.0027  unif +0.0045
+seed 2 b1: true dL +0.3637 (dacc +0.1080) | H +0.5573  F +0.5445  diagF +0.0025  unif +0.0033
+seed 2 b2: true dL +0.1808 (dacc +0.0605) | H +0.4222  F +0.4594  diagF +0.0028  unif +0.0034
+seed 2 b3: true dL +0.3125 (dacc +0.0708) | H +0.3433  F +0.2825  diagF +0.0019  unif +0.0025
+seed 3 b0: true dL +0.2339 (dacc +0.0689) | H +0.2969  F +0.3775  diagF +0.0026  unif +0.0046
+seed 3 b1: true dL +0.1675 (dacc +0.0282) | H +0.3307  F +0.4251  diagF +0.0026  unif +0.0039
+seed 3 b2: true dL +0.2252 (dacc +0.0640) | H +0.2933  F +0.3297  diagF +0.0021  unif +0.0026
+seed 3 b3: true dL +0.1718 (dacc +0.0442) | H +0.2835  F +0.3361  diagF +0.0024  unif +0.0030
+seed 4 b0: true dL +0.2723 (dacc +0.0725) | H +0.4546  F +0.4216  diagF +0.0025  unif +0.0046
+seed 4 b1: true dL +0.1541 (dacc +0.0440) | H +0.6051  F +0.5512  diagF +0.0025  unif +0.0035
+seed 4 b2: true dL +0.1647 (dacc +0.0423) | H +0.4686  F +0.5542  diagF +0.0030  unif +0.0038
+seed 4 b3: true dL +0.3351 (dacc +0.0922) | H +0.3711  F +0.4380  diagF +0.0021  unif +0.0026
+seed 5 b0: true dL +0.2685 (dacc +0.0656) | H +0.3823  F +0.3259  diagF +0.0022  unif +0.0033
+seed 5 b1: true dL +0.3750 (dacc +0.1088) | H +0.3618  F +0.3830  diagF +0.0024  unif +0.0032
+seed 5 b2: true dL +0.1052 (dacc +0.0366) | H +0.3744  F +0.4283  diagF +0.0022  unif +0.0025
+seed 5 b3: true dL +0.3713 (dacc +0.0793) | H +0.7600  F +0.8447  diagF +0.0028  unif +0.0033
+seed 6 b0: true dL +0.2451 (dacc +0.0561) | H +0.4575  F +0.6389  diagF +0.0030  unif +0.0059
+seed 6 b1: true dL +0.2114 (dacc +0.0420) | H +0.4014  F +0.4796  diagF +0.0028  unif +0.0038
+seed 6 b2: true dL +0.1581 (dacc +0.0487) | H +0.2708  F +0.2790  diagF +0.0022  unif +0.0025
+seed 6 b3: true dL +0.2631 (dacc +0.0659) | H +0.3102  F +0.2683  diagF +0.0017  unif +0.0019
+seed 7 b0: true dL +0.2823 (dacc +0.0814) | H +0.3405  F +0.3851  diagF +0.0027  unif +0.0047
+seed 7 b1: true dL +0.2562 (dacc +0.0730) | H +0.2843  F +0.2895  diagF +0.0022  unif +0.0029
+seed 7 b2: true dL +0.2560 (dacc +0.0724) | H +0.3577  F +0.3234  diagF +0.0019  unif +0.0023
+seed 7 b3: true dL +0.1507 (dacc +0.0416) | H +0.3106  F +0.3162  diagF +0.0022  unif +0.0025
+seed 8 b0: true dL +0.2727 (dacc +0.0779) | H +0.4777  F +0.5307  diagF +0.0031  unif +0.0052
+seed 8 b1: true dL +0.4320 (dacc +0.1125) | H +0.3183  F +0.3625  diagF +0.0026  unif +0.0031
+seed 8 b2: true dL +0.3419 (dacc +0.0937) | H +0.3770  F +0.3387  diagF +0.0025  unif +0.0028
+seed 8 b3: true dL +0.1954 (dacc +0.0535) | H +0.3493  F +0.4826  diagF +0.0027  unif +0.0030
+seed 9 b0: true dL +0.2104 (dacc +0.0641) | H +0.4089  F +0.3294  diagF +0.0024  unif +0.0039
+seed 9 b1: true dL +0.2239 (dacc +0.0553) | H +0.4347  F +0.4685  diagF +0.0024  unif +0.0032
+seed 9 b2: true dL +0.2576 (dacc +0.0804) | H +0.2934  F +0.2812  diagF +0.0019  unif +0.0023
+seed 9 b3: true dL +0.2178 (dacc +0.0578) | H +0.3505  F +0.3462  diagF +0.0024  unif +0.0029
+
+=== 40 boundary instances ===
+predictor                     corr w/ true dL   median ratio pred/true   spearman
+A1      1/2 dth^T H dth                 0.218                     1.66      0.186
+A1+A2   1/2 dth^T F dth                 0.131                     1.69      0.027
+A1-A3   1/2 sum F_ii dth_i^2           -0.013                     0.01     -0.037
+A1-A4   1/2 kappa^2 tr F                0.040                     0.01      0.067
+
+correlation with true accuracy drop:
+  qH   +0.067
+  qF   -0.018
+  qD   -0.077
+  qU   -0.016
+
+A1 checked directly: L_old along theta0 + s*dtheta, normalised to s=1
+     s      0.25      0.50      0.75      1.00
+  mean    -0.111    -0.021     0.310     1.000
+  quad     0.062     0.250     0.562     1.000
+  (a purely quadratic bowl centred at theta0 would follow the 'quad' row)
+
+wrote results_damage_model.json

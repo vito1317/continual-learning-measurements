@@ -1,0 +1,48 @@
+  seed 0 gauss-r4       final 0.5937 avg 0.7096 bytes 615,200  (19s)
+  seed 0 gauss-r16      final 0.6062 avg 0.7186 bytes 1,846,400  (19s)
+  seed 0 gauss-r64      final 0.6087 avg 0.7184 bytes 6,771,200  (24s)
+  seed 0 gauss-r256     final 0.6104 avg 0.7225 bytes 26,470,400  (34s)
+  seed 1 gauss-r4       final 0.6017 avg 0.7039 bytes 615,200  (19s)
+  seed 1 gauss-r16      final 0.6159 avg 0.7126 bytes 1,846,400  (20s)
+  seed 1 gauss-r64      final 0.6093 avg 0.7117 bytes 6,771,200  (24s)
+  seed 1 gauss-r256     final 0.6139 avg 0.7111 bytes 26,470,400  (32s)
+  seed 2 gauss-r4       final 0.6065 avg 0.7207 bytes 615,200  (18s)
+  seed 2 gauss-r16      final 0.6216 avg 0.7311 bytes 1,846,400  (19s)
+  seed 2 gauss-r64      final 0.6138 avg 0.7286 bytes 6,771,200  (22s)
+  seed 2 gauss-r256     final 0.6137 avg 0.7307 bytes 26,470,400  (32s)
+  seed 3 gauss-r4       final 0.6041 avg 0.7162 bytes 615,200  (18s)
+  seed 3 gauss-r16      final 0.6026 avg 0.7213 bytes 1,846,400  (19s)
+  seed 3 gauss-r64      final 0.6027 avg 0.7230 bytes 6,771,200  (22s)
+  seed 3 gauss-r256     final 0.6017 avg 0.7211 bytes 26,470,400  (32s)
+  seed 4 gauss-r4       final 0.6158 avg 0.7100 bytes 615,200  (18s)
+  seed 4 gauss-r16      final 0.6217 avg 0.7163 bytes 1,846,400  (19s)
+  seed 4 gauss-r64      final 0.6196 avg 0.7158 bytes 6,771,200  (23s)
+  seed 4 gauss-r256     final 0.6216 avg 0.7142 bytes 26,470,400  (32s)
+  seed 5 gauss-r4       final 0.6128 avg 0.7248 bytes 615,200  (19s)
+  seed 5 gauss-r16      final 0.6271 avg 0.7313 bytes 1,846,400  (20s)
+  seed 5 gauss-r64      final 0.6205 avg 0.7295 bytes 6,771,200  (24s)
+  seed 5 gauss-r256     final 0.6067 avg 0.7281 bytes 26,470,400  (33s)
+  seed 6 gauss-r4       final 0.6055 avg 0.7173 bytes 615,200  (18s)
+  seed 6 gauss-r16      final 0.6093 avg 0.7240 bytes 1,846,400  (20s)
+  seed 6 gauss-r64      final 0.6021 avg 0.7233 bytes 6,771,200  (23s)
+  seed 6 gauss-r256     final 0.6069 avg 0.7222 bytes 26,470,400  (31s)
+  seed 7 gauss-r4       final 0.5989 avg 0.7235 bytes 615,200  (18s)
+  seed 7 gauss-r16      final 0.6146 avg 0.7327 bytes 1,846,400  (19s)
+  seed 7 gauss-r64      final 0.6198 avg 0.7333 bytes 6,771,200  (22s)
+  seed 7 gauss-r256     final 0.6151 avg 0.7317 bytes 26,470,400  (32s)
+  seed 8 gauss-r4       final 0.6071 avg 0.7083 bytes 615,200  (17s)
+  seed 8 gauss-r16      final 0.6209 avg 0.7161 bytes 1,846,400  (20s)
+  seed 8 gauss-r64      final 0.6197 avg 0.7150 bytes 6,771,200  (16s)
+  seed 8 gauss-r256     final 0.6117 avg 0.7127 bytes 26,470,400  (26s)
+  seed 9 gauss-r4       final 0.5907 avg 0.7073 bytes 615,200  (13s)
+  seed 9 gauss-r16      final 0.6012 avg 0.7158 bytes 1,846,400  (13s)
+  seed 9 gauss-r64      final 0.6060 avg 0.7160 bytes 6,771,200  (14s)
+  seed 9 gauss-r256     final 0.6020 avg 0.7146 bytes 26,470,400  (22s)
+
+=== split CIFAR-100, frozen R18 features, class-IL, 10 seeds ===
+gauss-r4       final 0.6037 +/- 0.0078   bytes 615,200
+gauss-r16      final 0.6141 +/- 0.0089   bytes 1,846,400
+gauss-r64      final 0.6122 +/- 0.0074   bytes 6,771,200
+gauss-r256     final 0.6104 +/- 0.0062   bytes 26,470,400
+
+wrote results_rank.json

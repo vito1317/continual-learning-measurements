@@ -1,0 +1,27 @@
+  seed 0 DER-50         ACC 0.7582 FGT 0.2142  (47s)
+  seed 0 DER-500        ACC 0.8795 FGT 0.0677  (54s)
+  seed 1 DER-50         ACC 0.7408 FGT 0.2299  (49s)
+  seed 1 DER-500        ACC 0.8933 FGT 0.0496  (41s)
+  seed 2 DER-50         ACC 0.7587 FGT 0.2146  (40s)
+  seed 2 DER-500        ACC 0.8885 FGT 0.0546  (36s)
+  seed 3 DER-50         ACC 0.7286 FGT 0.2548  (49s)
+  seed 3 DER-500        ACC 0.8828 FGT 0.0615  (42s)
+  seed 4 DER-50         ACC 0.7482 FGT 0.2309  (46s)
+  seed 4 DER-500        ACC 0.8788 FGT 0.0666  (81s)
+  seed 5 DER-50         ACC 0.7644 FGT 0.2094  (74s)
+  seed 5 DER-500        ACC 0.8854 FGT 0.0607  (62s)
+  seed 6 DER-50         ACC 0.7331 FGT 0.2476  (64s)
+  seed 6 DER-500        ACC 0.8791 FGT 0.0666  (66s)
+  seed 7 DER-50         ACC 0.7443 FGT 0.2316  (61s)
+  seed 7 DER-500        ACC 0.8861 FGT 0.0608  (53s)
+  seed 8 DER-50         ACC 0.7415 FGT 0.2367  (53s)
+  seed 8 DER-500        ACC 0.8772 FGT 0.0696  (48s)
+  seed 9 DER-50         ACC 0.7346 FGT 0.2436  (54s)
+  seed 9 DER-500        ACC 0.8838 FGT 0.0596  (51s)
+
+=== rotated-MNIST, depth 4, 10 seeds, 1 epochs/task ===
+method                       ACC              FGT
+DER-50          0.7452 +/- 0.0120   0.2314 +/- 0.0151
+DER-500         0.8834 +/- 0.0050   0.0617 +/- 0.0062
+
+wrote results_der.json
