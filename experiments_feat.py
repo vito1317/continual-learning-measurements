@@ -20,7 +20,7 @@ import time
 import torch
 
 from clbench.feat_learners import (FeatER, FeatOracle, GaussLowRank,
-                                   GaussReplay, HeadFinetune)
+                                   GaussMixture, GaussReplay, HeadFinetune)
 from clbench.harness import set_seed
 from clbench.pretrained import split_cifar100_feat
 
@@ -37,6 +37,9 @@ METHODS = {
     "gauss-r16": (GaussLowRank, {"rank": 16}),
     "gauss-r64": (GaussLowRank, {"rank": 64}),
     "gauss-r256": (GaussLowRank, {"rank": 256}),
+    "gmm-k4": (GaussMixture, {"k_comp": 4}),
+    "gmm-k8": (GaussMixture, {"k_comp": 8}),
+    "gmm-k16": (GaussMixture, {"k_comp": 16}),
     "feat-oracle":   (FeatOracle, {}),
     "mlp-gauss":     (GaussReplay, {"head_hidden": 512}),
     "mlp-gauss-r16": (GaussLowRank, {"rank": 16, "head_hidden": 512}),

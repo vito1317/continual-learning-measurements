@@ -1,24 +1,27 @@
-%% JMLR submission format.
-%% Requires jmlr2e.sty (http://www.jmlr.org/format/jmlr2e.sty) in this directory.
-\documentclass[twoside,11pt]{article}
+%% JMLR format, using the official CTAN `jmlr' class (Nicola Talbot).
+%% The legacy jmlr2e.sty is no longer served from jmlr.org (404); the CTAN
+%% class is the maintained equivalent and is what this compiles against.
+\documentclass[11pt]{jmlr}
 
-\usepackage{jmlr2e}
 \usepackage{booktabs}
 \usepackage{amsmath,amssymb}
 
-\ShortHeadings{Measurements That Re-Rank Continual Learning}{Ke}
-\firstpageno{1}
+\jmlrvolume{}
+\jmlryear{2026}
+\jmlrsubmitted{}
+\jmlrpublished{}
+\jmlrworkshop{}
 
-\begin{document}
-
-\title{Measurements That Re-Rank Continual-Learning Methods:\\
-An Autopsy of the Damage Model, the Byte Price of Regularisation,\\
+\title[Measurements That Re-Rank Continual Learning]{Measurements That Re-Rank Continual-Learning Methods:
+An Autopsy of the Damage Model, the Byte Price of Regularisation,
 and Where Class-Memory Information Runs Out}
 
-\author{\name Wei-Chen Ke \email service@vito1317.com \\
+\author[W.-C. Ke]{\Name{Wei-Chen Ke} \Email{service@vito1317.com}\\
         \addr Independent Researcher}
 
 \editor{}
+
+\begin{document}
 
 \maketitle
 
@@ -111,12 +114,12 @@ that additionally model the optimiser step---a uniform-step assumption.
 Table~\ref{tab:damage} measures each link against $\Delta L$ over 40 boundaries.
 
 \begin{table}[t]
-\centering
+\centering\small
 \begin{tabular}{lr}
 \toprule
 Predictor & $r$ with true $\Delta L$ \\
 \midrule
-$g\cdot\delta\theta + \tfrac12\delta\theta^{\top}H\delta\theta$ (exact, best found) & $\mathbf{+0.366}$ \\
+$g^{\top}\delta\theta + \tfrac12\delta\theta^{\top}H\delta\theta$ \ (exact; best found) & $\mathbf{+0.366}$ \\
 $\tfrac12\delta\theta^{\top}H\delta\theta$ (exact Hessian) & $+0.142$ \\
 $\tfrac12\delta\theta^{\top}F\delta\theta$ & $+0.131$ \\
 $\tfrac12\sum_i F_{ii}\delta\theta_i^2$ (EWC's stated model) & $\mathbf{-0.013}$ \\
@@ -197,7 +200,7 @@ covariance plus diagonal residual---is compared against a full-feature oracle
 at identical replay budget (Table~\ref{tab:sat}).
 
 \begin{table}[t]
-\centering
+\centering\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{lrrrrrrr}
 \toprule
 Backbone & $d$ & diag & $r{=}4$ & $r{=}16$ & $r{=}64$ & oracle & knee \\

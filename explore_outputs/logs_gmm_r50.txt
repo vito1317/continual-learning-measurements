@@ -1,0 +1,1 @@
+  seed 0 gmm-k4         final 0.6332 avg 0.7356 bytes 3,277,600  (162s)

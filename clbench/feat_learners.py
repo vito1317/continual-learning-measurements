@@ -255,3 +255,79 @@ class GaussLowRank(GaussReplay):
         b += sum(u.numel() * 2 + len(s) * 2
                  for u, s in zip(self.U.values(), self.S.values()))
         return b
+
+
+class GaussMixture(GaussReplay):
+    """Per-class diagonal GMM, byte-matched against the rank-r Gaussian.
+
+    Measurement, not a mechanism claim: per-class GMMs on frozen backbones are
+    published (Continual GMM Distribution Modeling; Class-Incremental Mixture
+    of Gaussians, arXiv:2307.04094; multi-prototype latent replay). The open
+    question is from our own data -- campaign D found a ~0.5-pt residual on
+    R50/ViT that MORE RANK CANNOT CLOSE, i.e. a Gaussian-family limit. Is that
+    residual multimodality?
+
+    Byte matching (f16, per class): rank-16 costs mu + diag + 16*(d+1) ~ 18d;
+    K=8 diagonal components cost K*(2d+1) ~ 16d. Comparable within ~11%, and
+    reported exactly.
+
+    Fitted by k-means++ init then a few EM steps on the class's features --
+    cheap, and the frozen space makes it a one-shot fit that never expires.
+    """
+
+    def __init__(self, *args, k_comp: int = 8, em_iters: int = 10, **kw):
+        super().__init__(*args, **kw)
+        self.k_comp = k_comp
+        self.em_iters = em_iters
+        self.MU: dict[int, torch.Tensor] = {}
+        self.VAR: dict[int, torch.Tensor] = {}
+        self.PI: dict[int, torch.Tensor] = {}
+
+    def _fit_gmm(self, f: torch.Tensor):
+        n, d = f.shape
+        K = min(self.k_comp, max(n // 8, 1))
+        # k-means++ seeding
+        idx = [torch.randint(0, n, (1,)).item()]
+        for _ in range(K - 1):
+            dist = torch.cdist(f, f[idx]).min(1).values ** 2
+            idx.append(int(torch.multinomial(dist.clamp_min(1e-12), 1)))
+        mu = f[idx].clone()
+        var = f.var(0, keepdim=True).expand(K, d).clone().clamp_min(1e-6)
+        pi = torch.full((K,), 1.0 / K)
+        for _ in range(self.em_iters):
+            # E: log N(x | mu_k, diag var_k)
+            lp = -0.5 * (((f[:, None] - mu[None]) ** 2 / var[None]).sum(-1)
+                         + var.log().sum(-1)[None]) + pi.log()[None]
+            r = torch.softmax(lp, dim=1)                       # (n, K)
+            nk = r.sum(0).clamp_min(1e-6)
+            pi = nk / n
+            mu = (r.T @ f) / nk[:, None]
+            var = ((r.T @ (f ** 2)) / nk[:, None] - mu ** 2).clamp_min(1e-6)
+        return mu, var, pi
+
+    def _after_task(self, t, X, y, seen):
+        for c in y.unique().tolist():
+            mu, var, pi = self._fit_gmm(X[y == c].float().cpu())
+            self.MU[c] = mu.half(); self.VAR[c] = var.half(); self.PI[c] = pi.half()
+            self.mu[c] = mu.mean(0).half()   # keep base-class bookkeeping valid
+        self._cls = torch.tensor(sorted(self.MU), device=self.device)
+
+    def _replay_batch(self, k):
+        if not self.MU:
+            return None
+        cls = sorted(self.MU)
+        pick = torch.randint(0, len(cls), (k,))
+        Xs, ys = [], []
+        for ci in pick.tolist():
+            c = cls[ci]
+            pi = self.PI[c].float()
+            j = int(torch.multinomial(pi / pi.sum(), 1))
+            m = self.MU[c][j].float().to(self.device)
+            s = self.VAR[c][j].float().clamp_min(0).sqrt().to(self.device)
+            Xs.append(m + s * torch.randn_like(m))
+            ys.append(c)
+        return torch.stack(Xs), torch.tensor(ys, device=self.device)
+
+    def stored_bytes(self):
+        return sum(self.MU[c].numel() * 2 + self.VAR[c].numel() * 2
+                   + self.PI[c].numel() * 2 for c in self.MU)

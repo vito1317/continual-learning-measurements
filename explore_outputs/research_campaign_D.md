@@ -22,3 +22,17 @@ Candidate-only lane, branch `explore/saturation-law` (from `ae82caa`).
   constant in absolute terms (~16) as d goes 512→768→2048? n=3 backbones is
   too few to fit a predictor — candidate statistics are REPORTED as a
   consistency check only; fitting is future work (stated limitation).
+
+## Campaign E (appended) — is the non-Gaussian residual multimodality?
+
+Pre-registered before the 10-seed run. Campaign D found a ~0.5-pt residual on
+R50/ViT that more covariance rank cannot close. Candidate explanation:
+multimodal class-conditionals. Test: per-class diagonal GMM at byte parity
+with rank-16 (K=8 diag ~ 16d vs rank-16 ~ 18d halves per class).
+
+Mechanism is published (Continual GMM Distribution Modeling; arXiv:2307.04094;
+multi-prototype latent replay) — this is a measurement of whether it closes
+OUR measured residual, not a novelty claim.
+
+**Bar**: gmm-k8 beats gauss-r16 by >= +0.003 (half the residual) at p<0.01,
+n=10 paired, on R50 or ViT. Otherwise the residual is not multimodality.
