@@ -200,6 +200,18 @@ fresh optimiser per task (this harness did, and most implementations do)
 under-reports every arm by ~2 points; relative comparisons survive because all
 arms share the convention, absolute numbers do not.
 
+## C10. Saturation is (backbone, head)-scoped; spectral knees over-budget 10×
+
+Frozen R18 / split CIFAR-100, explore campaign (n=10 paired, pre-registered
+gates): rank-16 Gaussian memory ties the oracle **for a linear probe only**.
+An MLP head gains nothing on real features (+0.4 n.s.) but amplifies Gaussian
+approximation error 3× (diag −3.6 → −11.2; r16 closure 99.3% → 87.7%). Rule:
+with distributional memory, use the smallest head that reaches the ceiling.
+And do not budget memory from the eigenspectrum: the 95%-variance knee (rank
+~162) exceeds the measured accuracy-saturation rank (~16) by 10×; in frozen
+pretrained features the discriminative information lives in the TOP-variance
+directions (Part I's low-variance extrapolation is falsified in this regime).
+
 ## C6. Scope for this round
 
 **Architecture-level or optimiser-level mechanisms only.** No Fisher-weighted

@@ -97,8 +97,13 @@ of the 102 MB oracle (t = 86.8 vs byte-matched buffer); rank sweep closes the
 residual — 70.5% at rank 4, **99.3% at rank 16** (18 KB/class, oracle
 -indistinguishable, t = −1.95), saturated thereafter. Class-conditional
 non-Gaussianity of frozen R18 features carries zero usable information for a
-linear head. Mechanisms here are known (PASS, SLDA, FeCAM, AdaGauss); the
-saturation point and its byte price are, to our knowledge, unmeasured before.
+linear head — and the scope matters: under an MLP head the same memories lose
+3× more (head capacity mines the memory's approximation error; measured design
+rule: smallest head that reaches the ceiling), while the 95%-variance spectral
+knee (rank ~162) over-budgets the true saturation rank (~16) by 10×.
+Mechanisms here are known (PASS, SLDA, FeCAM, AdaGauss); the saturation point,
+its byte price, its head-capacity boundary, and the spectral-knee mismatch
+are, to our knowledge, unmeasured before.
 
 ## 7. Related work
 
