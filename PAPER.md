@@ -95,7 +95,10 @@ g·dθ + ½dθᵀHdθ → **0.37**; ½dθᵀHdθ → 0.14; ½dθᵀFdθ → 0.13
 Frozen-backbone split CIFAR-100: per-class diag Gaussian (2 KB/class) = 94.1%
 of the 102 MB oracle (t = 86.8 vs byte-matched buffer); rank sweep closes the
 residual — 70.5% at rank 4, **99.3% at rank 16** (18 KB/class, oracle
--indistinguishable, t = −1.95), saturated thereafter. Class-conditional
+-indistinguishable, t = −1.95), saturated thereafter. Replicated on R50 and
+ViT-B/16 (Table: saturation ~16 on all three; knee 162/250/216 → over-budget
+10.1/15.6/13.5×; r16→r64 n.s. on R18 and R50, +0.0035 on ViT; residual at
+saturation −0.002 n.s. / −0.006 / −0.005 p<0.01). Class-conditional
 non-Gaussianity of frozen R18 features carries zero usable information for a
 linear head — and the scope matters: under an MLP head the same memories lose
 3× more (head capacity mines the memory's approximation error; measured design
