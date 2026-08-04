@@ -864,6 +864,43 @@ Open (Card D, not yet run): whether a cheap statistic exists that predicts the
 saturation rank across backbones, so memory budgets can be set without running
 CL at all.
 
+### 8.10 Campaign D: the saturation law across backbones
+
+Pre-registered on `explore/saturation-law` before extraction; three frozen
+backbones, identical protocol, 10 seeds paired, linear probe.
+
+| backbone | d | diag | r4 | r16 | r64 | oracle | r16 closure |
+|---|---|---|---|---|---|---|---|
+| R18 | 512 | 0.5781 | 0.6037 | 0.6141 | 0.6122 | 0.6143 | 99.3% |
+| R50 | 2048 | 0.6331 | 0.6648 | 0.6791 | 0.6793 | 0.6849 | 88.8% |
+| ViT-B/16 | 768 | 0.7187 | 0.7632 | 0.7727 | 0.7762 | 0.7808 | 87.0% |
+
+**Gate D1 — PASS, and the effect grows with capacity.** The 95%-variance
+spectral knee over-budgets the accuracy-saturation rank by **10.1× (R18),
+15.6× (R50), 13.5× (ViT)**. Budgeting class memory from the eigenspectrum is
+wrong on every backbone tested, and worst on the largest.
+
+**Gate D2 — rank saturates at ~16 everywhere; what survives is not a rank
+deficit.** Going r16 → r64 buys nothing on R18 (−0.0019, n.s.) or R50
+(+0.0002, n.s.) and only +0.0035 on ViT. But the residual to the oracle
+persists and is backbone-dependent: **r64 − oracle** = −0.0021 (n.s.) on R18,
+−0.0056 (p<0.01) on R50, −0.0046 (p<0.01) on ViT. So the §8.8 result — a
+rank-16 Gaussian *is* the oracle — is **R18-specific**. On larger backbones a
+~0.5-point gap survives that *more rank cannot close*, i.e. it is a
+**Gaussian-family** limit, not a covariance-rank limit: those features carry
+genuine non-Gaussian class structure worth about half a point.
+
+Byte frontier at saturation: R18 1.85 MB vs 102 MB oracle (55×); R50 7.4 MB vs
+410 MB (55×); ViT 2.8 MB vs 154 MB (55×) — the compression ratio is
+strikingly constant, while the *quality* attainable at that ratio is not.
+
+**Scope discipline.** D2 was pre-registered as a consistency check, not a
+fitted predictor (n = 3 backbones). What is established: the spectral knee is
+the wrong budget rule (D1, three backbones, ratios 10–16×). What is not: any
+formula predicting the saturation rank. That remains future work, and the
+§8.9/8.10 head- and backbone-scoping shows why single-setting claims here
+should be distrusted by default.
+
 ### Final verdict of the algorithm search
 
 Thirteen mechanisms/hypotheses were proposed and killed by measurement across

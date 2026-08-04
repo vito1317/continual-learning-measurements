@@ -23,13 +23,35 @@ import torch
 import torch.nn as nn
 
 
-FEAT_DIM = 512
+FEAT_DIM = 512          # R18 default; use dims from the loaded cache instead
+
+BACKBONES = {"r18": 512, "r50": 2048, "vitb16": 768}
+
+
+def _build_backbone(name: str):
+    import torchvision
+    if name == "r18":
+        net = torchvision.models.resnet18(
+            weights=torchvision.models.ResNet18_Weights.IMAGENET1K_V1)
+        net.fc = nn.Identity()
+    elif name == "r50":
+        net = torchvision.models.resnet50(
+            weights=torchvision.models.ResNet50_Weights.IMAGENET1K_V2)
+        net.fc = nn.Identity()
+    elif name == "vitb16":
+        net = torchvision.models.vit_b_16(
+            weights=torchvision.models.ViT_B_16_Weights.IMAGENET1K_V1)
+        net.heads = nn.Identity()
+    else:
+        raise ValueError(name)
+    return net
 
 
 def extract_cifar100_features(root: str = "./data", device=None,
-                              batch: int = 256) -> dict:
-    """One-time: cache (features, labels) for train and test splits."""
-    cache = os.path.join(root, "cifar100_r18.pt")
+                              batch: int = 256,
+                              backbone: str = "r18") -> dict:
+    """One-time per backbone: cache (features, labels) for both splits."""
+    cache = os.path.join(root, f"cifar100_{backbone}.pt")
     if os.path.exists(cache):
         return torch.load(cache, map_location="cpu")
 
@@ -44,15 +66,13 @@ def extract_cifar100_features(root: str = "./data", device=None,
         transforms.Normalize(mean=[0.485, 0.456, 0.406],
                              std=[0.229, 0.224, 0.225]),
     ])
-    net = torchvision.models.resnet18(
-        weights=torchvision.models.ResNet18_Weights.IMAGENET1K_V1)
-    net.fc = nn.Identity()
-    net = net.to(device).eval()
+    net = _build_backbone(backbone).to(device).eval()
 
     out = {}
     for split, train in [("train", True), ("test", False)]:
-        ds = torchvision.datasets.CIFAR100(root=root, train=train,
-                                           download=True, transform=tf)
+        import torchvision as _tv
+        ds = _tv.datasets.CIFAR100(root=root, train=train,
+                                   download=True, transform=tf)
         dl = torch.utils.data.DataLoader(ds, batch_size=batch, shuffle=False,
                                          num_workers=2)
         feats, labels = [], []
@@ -68,13 +88,13 @@ def extract_cifar100_features(root: str = "./data", device=None,
 
 
 def split_cifar100_feat(root: str = "./data", seed: int = 0,
-                        n_tasks: int = 10):
+                        n_tasks: int = 10, backbone: str = "r18"):
     """Class-incremental task stream over cached features.
 
     Returns a list of task dicts with train (X, y) tensors and, for eval,
     the cumulative test set of all classes seen so far.
     """
-    data = extract_cifar100_features(root)
+    data = extract_cifar100_features(root, backbone=backbone)
     Xtr, ytr = data["train"]
     Xte, yte = data["test"]
 

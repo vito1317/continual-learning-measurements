@@ -49,6 +49,7 @@ def main():
     ap.add_argument("--seeds", type=int, default=10)
     ap.add_argument("--epochs", type=int, default=3)
     ap.add_argument("--methods", default="")
+    ap.add_argument("--backbone", default="r18")
     ap.add_argument("--out", default="results_feat.json")
     args = ap.parse_args()
 
@@ -56,11 +57,12 @@ def main():
     res = {n: [] for n in names}
 
     for seed in range(args.seeds):
-        tasks = split_cifar100_feat(seed=seed)
+        tasks = split_cifar100_feat(seed=seed, backbone=args.backbone)
+        dim = tasks[0]["Xtr"].shape[1]
         for name in names:
             cls, kw = METHODS[name]
             set_seed(seed)
-            learner = cls(DEVICE, epochs=args.epochs, **kw)
+            learner = cls(DEVICE, epochs=args.epochs, dim=dim, **kw)
             t0 = time.time()
             anytime = []
             for t, task in enumerate(tasks):
@@ -76,7 +78,7 @@ def main():
                   f"bytes {learner.stored_bytes():,}  ({time.time()-t0:.0f}s)",
                   flush=True)
 
-    print(f"\n=== split CIFAR-100, frozen R18 features, class-IL, "
+    print(f"\n=== split CIFAR-100, frozen {args.backbone} features, class-IL, "
           f"{args.seeds} seeds ===")
     A = {n: [r["final"] for r in sorted(res[n], key=lambda r: r["seed"])]
          for n in names}

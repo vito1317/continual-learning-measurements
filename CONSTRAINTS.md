@@ -212,6 +212,23 @@ And do not budget memory from the eigenspectrum: the 95%-variance knee (rank
 pretrained features the discriminative information lives in the TOP-variance
 directions (Part I's low-variance extrapolation is falsified in this regime).
 
+## C11. Spectral knees over-budget on every backbone; rank-16 = oracle is R18-only
+
+Campaign D, three frozen backbones, 10 seeds paired, linear probe:
+
+| backbone | sat rank | 95%-var knee | over-budget | r64 − oracle |
+|---|---|---|---|---|
+| R18 (512) | ~16 | 162 | 10.1× | −0.0021 n.s. |
+| R50 (2048) | ~16 | 250 | 15.6× | −0.0056 p<0.01 |
+| ViT-B/16 (768) | ~16 | 216 | 13.5× | −0.0046 p<0.01 |
+
+Two rules. (1) **Never budget class memory from the eigenspectrum** — the
+95%-variance knee exceeds the accuracy-saturation rank by 10–16×, worst on the
+largest backbone. (2) **"Rank-16 Gaussian = oracle" (C10/§8.8) is R18-specific.**
+Rank saturates at ~16 everywhere, but on R50/ViT a ~0.5-pt residual survives
+that more rank cannot close — a Gaussian-family limit, not a rank limit. Any
+"distribution memory is solved" claim must state its backbone.
+
 ## C6. Scope for this round
 
 **Architecture-level or optimiser-level mechanisms only.** No Fisher-weighted

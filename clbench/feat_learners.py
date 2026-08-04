@@ -24,9 +24,10 @@ from .pretrained import FEAT_DIM, FeatHead
 
 class FeatLearner:
     def __init__(self, device, lr: float = 1e-3, epochs: int = 3,
-                 batch: int = 128, head_hidden: int = 0):
+                 batch: int = 128, head_hidden: int = 0, dim: int = FEAT_DIM):
         self.device = device
-        self.model = FeatHead(hidden=head_hidden).to(device)
+        self.dim = dim
+        self.model = FeatHead(dim=dim, hidden=head_hidden).to(device)
         self.opt = torch.optim.Adam(self.model.parameters(), lr=lr)
         self.epochs = epochs
         self.batch = batch
@@ -115,7 +116,7 @@ class FeatER(FeatLearner):
             self._seen_n += 1
 
     def stored_bytes(self):
-        return len(self.bx) * (FEAT_DIM * 2 + 2)
+        return len(self.bx) * (self.dim * 2 + 2)
 
 
 class GaussReplay(FeatLearner):
@@ -153,7 +154,7 @@ class GaussReplay(FeatLearner):
             self.var[c] = f.var(0).cpu().half()
 
     def stored_bytes(self):
-        return len(self.mu) * (FEAT_DIM * 2 * 2)
+        return len(self.mu) * (self.dim * 2 * 2)
 
 
 class FeatOracle(FeatLearner):
@@ -206,15 +207,18 @@ class GaussLowRank(GaussReplay):
             mu = f.mean(0)
             self.mu[c] = mu.cpu().half()
             if self.rank > 0:
-                cov = torch.cov(f.T.cpu())
-                w, V = torch.linalg.eigh(cov.double())
-                w, V = w.flip(0).float(), V.flip(1).float()
+                # top-r eigenpairs of the covariance via SVD of the centred
+                # data matrix (n x d): identical math to eigh(cov) but costs
+                # O(n^2 d) instead of O(d^3) -- at d = 2048 that is ~50x.
+                fc = (f - mu).cpu().double()
+                _, sv, Vh = torch.linalg.svd(fc, full_matrices=False)
+                w = (sv ** 2 / max(len(fc) - 1, 1)).float()
+                V = Vh.float()
                 r = min(self.rank, len(w))
-                self.U[c] = V[:, :r].T.contiguous().half()      # (r, d)
+                self.U[c] = V[:r].contiguous().half()           # (r, d)
                 self.S[c] = w[:r].clamp_min(0).half()
-                # residual diagonal: total per-dim var minus low-rank part
-                lr_diag = (V[:, :r] ** 2 * w[:r]).sum(1)
-                self.var[c] = (cov.diagonal() - lr_diag).clamp_min(0).half()
+                lr_diag = (V[:r] ** 2 * w[:r, None]).sum(0)
+                self.var[c] = (fc.float().var(0) - lr_diag).clamp_min(0).half()
             else:
                 self.var[c] = f.var(0).cpu().half()
         self._rebuild_cache()
@@ -247,7 +251,7 @@ class GaussLowRank(GaussReplay):
         return x, self._cls[idx]
 
     def stored_bytes(self):
-        b = len(self.mu) * FEAT_DIM * 2 * 2                    # mu + diag
+        b = len(self.mu) * self.dim * 2 * 2                    # mu + diag
         b += sum(u.numel() * 2 + len(s) * 2
                  for u, s in zip(self.U.values(), self.S.values()))
         return b
