@@ -1,0 +1,282 @@
+%% JMLR submission format.
+%% Requires jmlr2e.sty (http://www.jmlr.org/format/jmlr2e.sty) in this directory.
+\documentclass[twoside,11pt]{article}
+
+\usepackage{jmlr2e}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+
+\ShortHeadings{Measurements That Re-Rank Continual Learning}{Ke}
+\firstpageno{1}
+
+\begin{document}
+
+\title{Measurements That Re-Rank Continual-Learning Methods:\\
+An Autopsy of the Damage Model, the Byte Price of Regularisation,\\
+and Where Class-Memory Information Runs Out}
+
+\author{\name Wei-Chen Ke \email service@vito1317.com \\
+        \addr Independent Researcher}
+
+\editor{}
+
+\maketitle
+
+\begin{abstract}
+We report a measurement-first search for continual-learning (CL) algorithms in
+which fifteen candidate mechanisms were proposed and eliminated by
+pre-registered experiments, and we argue that the measurements are worth more
+than a sixteenth method. Four findings re-rank standard tools. First, the
+damage model underpinning regularisation-based CL does not predict forgetting:
+across 40 task boundaries the quantity elastic weight consolidation
+\citep{kirkpatrick2017ewc} penalises correlates $r=-0.01$ with the true loss increase, and even an exact
+second-order expansion with the violated stationarity assumption repaired
+reaches only $r=0.37$; yet tuned EWC gains $+13.4$ points, because it
+\emph{shapes} the trajectory rather than forecasting it. We make the converse
+constructive: two exactly-solved methods that minimise the forecast---one over
+a $256\times$ larger function-preserving symmetry group---inherit $r\approx0$
+in full and gain nothing. Second, the storage advantage of regularisation is
+an accounting artifact: Fisher plus anchor costs $20.5\times$ more bytes than
+the 50-image buffer that matches tuned EWC, and two benchmark conventions
+(rebuilding the optimiser at task boundaries; \texttt{float32} buffers for
+\texttt{uint8} data) conceal $+1.9$ and $+10.0$ free points. Third, a replay
+buffer's value is coverage and per-slot information, not task balance, and
+naive dataset condensation is measurably worse than storing nothing extra.
+Fourth, on frozen pretrained features class memory saturates at rank-16
+Gaussians on all three backbones tested, while the $95\%$-variance spectral
+knee sits at 162--250---an over-budget of $10.1$--$15.6\times$. All claims are
+scoped by measured boundaries, including two that invalidate our own earlier
+statements.
+\end{abstract}
+
+\begin{keywords}
+  continual learning, catastrophic forgetting, negative results,
+  elastic weight consolidation, experience replay, dataset condensation
+\end{keywords}
+
+\section{Introduction}
+
+Continual-learning papers routinely compare against baselines tuned far from
+their optimum and denominate memory in slots rather than bytes. Both distort
+rankings. Rather than propose another method, we fix a benchmark and measure
+the assumptions that method design rests on.
+
+The work began as an algorithm search. Fifteen mechanisms were proposed across
+five rounds---regularisers, optimiser-level interventions, symmetry-based
+consolidation, and four condensation variants---and each was eliminated by an
+experiment whose kill criterion was written down beforehand. That failure rate
+is itself the finding: it is explained by a single dissociation (\S3) that
+also predicts which future proposals cannot work.
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item \textbf{C1} (\S3) An autopsy of the Laplace/Fisher damage model, and the
+      \emph{shaping-versus-forecasting} dissociation that explains why EWC
+      works while methods built on its stated justification cannot.
+\item \textbf{C2} (\S4) Byte-honest storage accounting, which re-ranks
+      regularisation below every replay operating point, plus two benchmark
+      conventions worth double-digit free points.
+\item \textbf{C3} (\S5) A decomposition of replay-buffer value into balance
+      ($\leq 0$), per-slot information ($23\%$), and coverage ($77\%$).
+\item \textbf{C4} (\S6) A saturation law for class memory on frozen features,
+      replicated on three backbones, and the measurement that the standard
+      spectral budget over-shoots it by $10$--$16\times$.
+\end{itemize}
+
+\paragraph{Pre-registration.} Every comparison below had a numeric kill
+criterion recorded before the experiment ran. This discipline was not
+cosmetic: three effects that were significant at $n\le5$ vanished at $n\ge20$,
+and are reported as cautionary data in \S7.
+
+\section{Experimental setup}
+
+We compare against online EWC \citep{schwarz2018online}, experience replay
+\citep{chaudhry2019er}, and DER++ \citep{buzzega2020dark}.
+Part I uses rotated-MNIST (5 tasks, shared head, domain-incremental) with
+multi-layer perceptrons of depth 2--8, Adam, one epoch per task. Part II uses
+split CIFAR-100 (10 tasks $\times$ 10 classes, class-incremental, single head)
+over frozen ImageNet backbones---ResNet-18, ResNet-50, ViT-B/16---with
+features extracted once and cached, so that every learner operates on
+identical stationary representations. All comparisons are paired by seed with
+$n$ stated per table. Baselines are swept to interior optima; in particular
+EWC's $\lambda$ peaks at $10^5$ (ACC $0.695$), whereas the $\lambda=500$
+common in comparisons scores $0.575$.
+
+\section{The damage model does not predict forgetting (C1)}
+
+Fisher-based CL \citep{kirkpatrick2017ewc,schwarz2018online} rests on a chain of approximations to the true loss increase
+$\Delta L = L_{\mathrm{old}}(\theta+\delta\theta) - L_{\mathrm{old}}(\theta)$:
+a quadratic expansion, Fisher-for-Hessian, diagonalisation, and---for methods
+that additionally model the optimiser step---a uniform-step assumption.
+Table~\ref{tab:damage} measures each link against $\Delta L$ over 40 boundaries.
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lr}
+\toprule
+Predictor & $r$ with true $\Delta L$ \\
+\midrule
+$g\cdot\delta\theta + \tfrac12\delta\theta^{\top}H\delta\theta$ (exact, best found) & $\mathbf{+0.366}$ \\
+$\tfrac12\delta\theta^{\top}H\delta\theta$ (exact Hessian) & $+0.142$ \\
+$\tfrac12\delta\theta^{\top}F\delta\theta$ & $+0.131$ \\
+$\tfrac12\sum_i F_{ii}\delta\theta_i^2$ (EWC's stated model) & $\mathbf{-0.013}$ \\
+$\tfrac12\kappa^2\operatorname{tr}F$ (uniform-step surrogate) & $+0.040$ \\
+\bottomrule
+\end{tabular}
+\caption{No local model explains more than $13\%$ of the variance in real
+forgetting; the two quantities methods actually minimise explain none.}
+\label{tab:damage}
+\end{table}
+
+Two links break badly. Stationarity is false---$\nabla
+L_{\mathrm{old}}(\theta^\ast)\cdot\delta\theta<0$ in $40/40$ instances, at
+$0.46\times$ the quadratic term---and restoring it doubles the correlation
+while moving calibration from $1.52$ to $0.84$. Diagonalisation then destroys
+$99\%$ of the predicted magnitude and all remaining correlation.
+
+\paragraph{The dissociation.} Fisher weights are nonetheless near-optimal as a
+per-coordinate \emph{stiffness}: sweeping monotone transforms with per-variant
+$\lambda$ retuning, $F^{0.5}$ ties $F$ ($+0.004$, n.s.), $\mathrm{rank}(F)$
+loses $3.1$ points ($p<0.01$) and uniform weighting loses $5.3$ points
+($+0.0525$ for EWC over a peak-tuned $\ell_2$ anchor, $t=6.26$, $9/10$). The
+resolution is that these are different jobs: predicting the damage of a
+displacement one did not choose is not the same problem as choosing weights
+that \emph{shape} which displacement occurs. EWC never forecasts.
+
+\paragraph{Constructive converse.} We built two methods whose core loop is
+exactly ``minimise the forecast''. \emph{FBG} exploits the ReLU rescaling
+orbit ($w_j\!\leftarrow\!c_jw_j$, $v_j\!\leftarrow\!v_j/c_j$), which preserves
+the function bit-for-bit \citep{dinh2017sharp,kunin2021neural}; the optimal gauge follows in closed form from an
+AM--GM argument. \emph{MFBG} extends this to the full $GL(k)$ orbit of
+factorised layers ($U\!\leftarrow\!UG$, $V\!\leftarrow\!G^{-1}V$), where the
+optimum is the matrix AM--GM $X^\ast=Q^{-1/2}(Q^{1/2}PQ^{1/2})^{1/2}Q^{-1/2}$.
+Both are verified to machine precision (function preservation $1.4\times
+10^{-16}$; predicted and measured damage ratios agree exactly). Neither
+delivers: FBG gains $+0.0124$ over finetuning at depth 4 ($p<0.01$) but
+$-0.0016$ at depth 2, is fully absorbed by EWC ($-0.0002$, CI excluding its
+solo gain) and by replay ($-0.0018$, $13/30$); MFBG's $256\times$ larger group
+removes $10\times$ more predicted damage and beats its own diagonal subgroup
+by $+0.0004$ ($t=0.10$). A forecast with $r\approx0$, optimised perfectly,
+remains noise.
+
+\section{Byte-honest accounting (C2)}
+
+Sweeping the replay buffer against tuned EWC, ER-50 is a statistical dead heat
+($+0.0005$, $t=0.05$). EWC stores Fisher plus anchor---$801{,}812$ floats
+against the buffer's $39{,}200$, a $20.5\times$ premium for equal accuracy,
+worsening with model size since buffer cost is fixed by the data. Two
+conventions compound this. Rebuilding the optimiser at each task boundary,
+standard in CL implementations, costs $1.9$ points ($t=6.40$, $10/10$): Adam's
+second moment is a running diagonal Fisher and carrying it across boundaries
+is protective. And denominating buffers in \texttt{float32} for
+\texttt{uint8} data wastes $4\times$; at ER-50's exact byte budget,
+ER-200-\texttt{uint8} scores $+10.0$ points, bit-identically.
+
+\section{What a replay buffer is made of (C3)}
+
+An oracle with unlimited buffer at an \emph{identical} replay budget bounds
+every memory mechanism: $+21.5$ points of headroom above ER-50. A
+balanced-buffer arm at matched storage isolates task balance, which
+contributes $\leq0$ everywhere. DER++-style logits \citep{buzzega2020dark} recover $+0.0499$
+($t=8.33$, $10/10$) at $+1.3\%$ storage with zero added coverage, so per-slot
+information is worth $23\%$ of the gap and the residual $77\%$ is coverage.
+Condensation, the natural escape, fails: gradient matching
+\citep{zhao2021dc} shows a negative
+dose--response ($0$ steps $0.6975$; $400$ steps $0.6407$; $0/10$ seeds),
+because matching at one model state tunes images into $\theta$-specific
+gradient generators. Trajectory-, neighbourhood-, and prototype-robust
+variants all missed their pre-registered bar by $8+$ points.
+
+\section{A saturation law for class memory (C4)}
+
+Per-class Gaussian and prototype memories on frozen backbones are established
+\citep{zhu2021pass,hayes2020slda,goswami2023fecam,petit2023fetril}; the
+contribution here is the saturation measurement, not the mechanism.
+On frozen features, per-class Gaussian memory---$(\mu,\Sigma)$ with rank-$r$
+covariance plus diagonal residual---is compared against a full-feature oracle
+at identical replay budget (Table~\ref{tab:sat}).
+
+\begin{table}[t]
+\centering
+\begin{tabular}{lrrrrrrr}
+\toprule
+Backbone & $d$ & diag & $r{=}4$ & $r{=}16$ & $r{=}64$ & oracle & knee \\
+\midrule
+ResNet-18   & 512  & 0.5781 & 0.6037 & 0.6141 & 0.6122 & 0.6143 & 162 \\
+ResNet-50   & 2048 & 0.6331 & 0.6648 & 0.6791 & 0.6793 & 0.6849 & 250 \\
+ViT-B/16    & 768  & 0.7187 & 0.7632 & 0.7727 & 0.7762 & 0.7808 & 216 \\
+\bottomrule
+\end{tabular}
+\caption{Final accuracy, split CIFAR-100, 10 seeds. Rank saturates at
+$\approx16$ on all three backbones, while the $95\%$-variance spectral knee
+sits an order of magnitude higher.}
+\label{tab:sat}
+\end{table}
+
+Two results. \emph{The spectral knee is the wrong budget rule}: it exceeds the
+accuracy-saturation rank by $10.1\times$, $15.6\times$ and $13.5\times$
+respectively, worst on the largest backbone; at rank 16 only about half the
+variance is explained but essentially all of the attainable accuracy is
+recovered. This also falsifies the natural extrapolation that low-variance
+directions carry the discriminative information---in frozen pretrained
+features the opposite holds. \emph{And the saturation is not the oracle
+everywhere}: raising rank from 16 to 64 is insignificant on ResNet-18 and
+ResNet-50, yet a residual survives that more rank cannot close
+($r{=}64$ minus oracle: $-0.0021$ n.s.\ on R18, $-0.0056$ and $-0.0046$
+$p<0.01$ on R50 and ViT). That residual is a Gaussian-family limit, not a rank
+limit. At saturation the byte compression is a near-constant $55\times$ across
+backbones, though the quality attainable at that ratio is not.
+
+\section{Scope boundaries, including our own retractions}
+
+Three claims made during this work were invalidated by later measurement and
+are retained rather than edited away. (i) An apparent ``free window''---the
+old-task loss falling over the first quarter of the displacement---is an
+artifact of straight-line interpolation; on the real optimiser path the loss
+dips below zero in $0/8$ seeds versus $8/8$ on the line, reproducing the
+published stability gap \citep{delange2023stabilitygap}. (ii) ``Fisher is a ranking, not a magnitude'' was
+falsified by the transform sweep above. (iii) ``Rank-16 Gaussians equal the
+oracle'' holds only for ResNet-18 and only for linear heads: a two-layer MLP
+head gains nothing on real features ($+0.004$, n.s.) yet amplifies Gaussian
+approximation error threefold. Additionally, three effects significant at
+$n\le5$ ($+0.6$, $+3.4$, and a $\sqrt{F}$ advantage) vanished at $n\ge20$.
+
+\section{Related work}
+
+The gauge methods sit beside R-EWC \citep{liu2018rotate}, which reparametrises
+with a \emph{rotation} to diagonalise the Fisher; rotations preserve
+$\operatorname{tr}F$ exactly, so the two interventions use provably disjoint
+halves of the same group. Function-preserving rescaling itself is
+Equi-normalization \citep{stock2019enorm}, there balancing $\ell_p$ norms for
+single-task training. On the memory side, compressed-feature replay
+\citep{hayes2020remind} and drift compensation for evolving backbones
+\citep{yu2020sdc} bound the regime held fixed here. The logarithmic diffusion
+result of \citet{hoffer2017train} rules out one early candidate in the search.
+
+\section{Limitations}
+
+Part I is MNIST-scale and sweeps depth rather than width. Part II uses three
+backbones, linear and one MLP head, and class-incremental evaluation without
+task identity. Absolute accuracies are not comparable to fine-tuned
+class-incremental state of the art; literature anchors are used for mechanism
+contrast only. No predictor of the saturation rank is claimed---three
+backbones cannot support a fit.
+
+\section{Conclusion}
+
+Fifteen mechanisms failed under pre-registration, and the reason is
+measurable: the objective an entire method family is built to minimise carries
+almost no information about the quantity it is meant to control. What survives
+is a set of byte-denominated frontiers and saturation points that re-rank
+existing baselines without proposing anything new---including the finding that
+the standard way to budget class memory is wrong by an order of magnitude on
+every backbone we tested.
+
+\acks{Experiments were run on a single Apple Silicon workstation. Code, raw
+results, and the reconciliation scripts that verify every number in this paper
+against its source JSON are available in the companion repository.}
+
+\vskip 0.2in
+\bibliography{refs}
+
+\end{document}
