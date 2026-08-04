@@ -97,11 +97,21 @@ def split_cifar100_feat(root: str = "./data", seed: int = 0,
 
 
 class FeatHead(nn.Module):
-    """The trainable part: a linear classifier over frozen features."""
+    """The trainable part over frozen features.
 
-    def __init__(self, n_classes: int = 100, dim: int = FEAT_DIM):
+    hidden=0 -> linear probe (the §8.7/8.8 setting, unchanged default);
+    hidden>0 -> 2-layer MLP, the single variable of explore Card A: can a
+    nonlinear head exploit distributional structure beyond a rank-r Gaussian?
+    """
+
+    def __init__(self, n_classes: int = 100, dim: int = FEAT_DIM,
+                 hidden: int = 0):
         super().__init__()
-        self.fc = nn.Linear(dim, n_classes)
+        if hidden > 0:
+            self.fc = nn.Sequential(nn.Linear(dim, hidden), nn.ReLU(),
+                                    nn.Linear(hidden, n_classes))
+        else:
+            self.fc = nn.Linear(dim, n_classes)
 
     def forward(self, x):
         return self.fc(x)

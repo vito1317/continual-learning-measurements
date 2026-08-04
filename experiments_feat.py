@@ -38,6 +38,9 @@ METHODS = {
     "gauss-r64": (GaussLowRank, {"rank": 64}),
     "gauss-r256": (GaussLowRank, {"rank": 256}),
     "feat-oracle":   (FeatOracle, {}),
+    "mlp-gauss":     (GaussReplay, {"head_hidden": 512}),
+    "mlp-gauss-r16": (GaussLowRank, {"rank": 16, "head_hidden": 512}),
+    "mlp-oracle":    (FeatOracle, {"head_hidden": 512}),
 }
 
 

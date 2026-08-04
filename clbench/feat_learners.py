@@ -24,9 +24,9 @@ from .pretrained import FEAT_DIM, FeatHead
 
 class FeatLearner:
     def __init__(self, device, lr: float = 1e-3, epochs: int = 3,
-                 batch: int = 128):
+                 batch: int = 128, head_hidden: int = 0):
         self.device = device
-        self.model = FeatHead().to(device)
+        self.model = FeatHead(hidden=head_hidden).to(device)
         self.opt = torch.optim.Adam(self.model.parameters(), lr=lr)
         self.epochs = epochs
         self.batch = batch

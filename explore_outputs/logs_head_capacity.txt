@@ -1,0 +1,37 @@
+  seed 0 mlp-gauss      final 0.5205 avg 0.6604 bytes 204,800  (131s)
+  seed 0 mlp-gauss-r16  final 0.5943 avg 0.7190 bytes 1,846,400  (12s)
+  seed 0 mlp-oracle     final 0.6068 avg 0.7282 bytes 102,400,000  (13s)
+  seed 1 mlp-gauss      final 0.5026 avg 0.6474 bytes 204,800  (130s)
+  seed 1 mlp-gauss-r16  final 0.6031 avg 0.7120 bytes 1,846,400  (11s)
+  seed 1 mlp-oracle     final 0.6237 avg 0.7157 bytes 102,400,000  (13s)
+  seed 2 mlp-gauss      final 0.5094 avg 0.6642 bytes 204,800  (130s)
+  seed 2 mlp-gauss-r16  final 0.6084 avg 0.7319 bytes 1,846,400  (11s)
+  seed 2 mlp-oracle     final 0.6184 avg 0.7414 bytes 102,400,000  (13s)
+  seed 3 mlp-gauss      final 0.5061 avg 0.6635 bytes 204,800  (143s)
+  seed 3 mlp-gauss-r16  final 0.5931 avg 0.7184 bytes 1,846,400  (11s)
+  seed 3 mlp-oracle     final 0.6159 avg 0.7292 bytes 102,400,000  (14s)
+  seed 4 mlp-gauss      final 0.5138 avg 0.6603 bytes 204,800  (127s)
+  seed 4 mlp-gauss-r16  final 0.6163 avg 0.7229 bytes 1,846,400  (12s)
+  seed 4 mlp-oracle     final 0.6316 avg 0.7345 bytes 102,400,000  (14s)
+  seed 5 mlp-gauss      final 0.4928 avg 0.6641 bytes 204,800  (128s)
+  seed 5 mlp-gauss-r16  final 0.6181 avg 0.7313 bytes 1,846,400  (11s)
+  seed 5 mlp-oracle     final 0.6097 avg 0.7381 bytes 102,400,000  (23s)
+  seed 6 mlp-gauss      final 0.4798 avg 0.6513 bytes 204,800  (127s)
+  seed 6 mlp-gauss-r16  final 0.6079 avg 0.7206 bytes 1,846,400  (11s)
+  seed 6 mlp-oracle     final 0.6348 avg 0.7333 bytes 102,400,000  (12s)
+  seed 7 mlp-gauss      final 0.5199 avg 0.6722 bytes 204,800  (115s)
+  seed 7 mlp-gauss-r16  final 0.6015 avg 0.7337 bytes 1,846,400  (10s)
+  seed 7 mlp-oracle     final 0.6089 avg 0.7458 bytes 102,400,000  (12s)
+  seed 8 mlp-gauss      final 0.5105 avg 0.6491 bytes 204,800  (114s)
+  seed 8 mlp-gauss-r16  final 0.6100 avg 0.7162 bytes 1,846,400  (10s)
+  seed 8 mlp-oracle     final 0.6255 avg 0.7263 bytes 102,400,000  (12s)
+  seed 9 mlp-gauss      final 0.5073 avg 0.6517 bytes 204,800  (116s)
+  seed 9 mlp-gauss-r16  final 0.5956 avg 0.7172 bytes 1,846,400  (10s)
+  seed 9 mlp-oracle     final 0.6115 avg 0.7238 bytes 102,400,000  (12s)
+
+=== split CIFAR-100, frozen R18 features, class-IL, 10 seeds ===
+mlp-gauss      final 0.5063 +/- 0.0123   bytes 204,800
+mlp-gauss-r16  final 0.6048 +/- 0.0088   bytes 1,846,400
+mlp-oracle     final 0.6187 +/- 0.0099   bytes 102,400,000
+
+wrote explore_outputs/results_head_capacity.json

@@ -840,6 +840,30 @@ occupied (FeCAM's Mahalanobis classification, Gaussian-sampling replay
 variants); the contribution-shaped part is the **saturation measurement** —
 where the information runs out, in bytes — not the mechanism.
 
+### 8.9 Scope corrections from the explore campaign (branch `explore/head-capacity`)
+
+Two boundary measurements, run under Rigor-Explore discipline (frozen campaign,
+pre-registered interpretation gates, candidate-only lane; artifacts in
+`explore_outputs/`), correct the scope of §8.8:
+
+**The saturation claim is a linear-head statement.** Under a 2-layer MLP head
+(the single varied factor, n=10 paired): real features gain nothing
+(mlp-oracle − linear-oracle = +0.0043, n.s. — the backbone is the ceiling),
+but Gaussian approximation error is *amplified* — diag costs 11.2 pts under
+MLP vs 3.6 linear; rank-16 closes 87.7% of the gap vs 99.3% linear
+(mlp-r16 − mlp-oracle = −0.0139, t=−4.48, p<0.01). Measured design rule:
+with distributional memory, use the smallest head that reaches the ceiling —
+excess capacity only mines the memory's approximation error.
+
+**The spectral knee over-budgets by 10×.** On the same cached features,
+accuracy saturates at rank ~16 while the 95%-variance knee sits at rank ~162;
+rank 16 holds 51.9% of the variance but 99.4% of the accuracy. This also
+falsifies Part I's extrapolation that low-variance directions carry the
+discriminative information — in frozen pretrained features the opposite holds.
+Open (Card D, not yet run): whether a cheap statistic exists that predicts the
+saturation rank across backbones, so memory budgets can be set without running
+CL at all.
+
 ### Final verdict of the algorithm search
 
 Thirteen mechanisms/hypotheses were proposed and killed by measurement across
