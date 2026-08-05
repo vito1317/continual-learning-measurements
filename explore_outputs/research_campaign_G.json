@@ -1,0 +1,71 @@
+{
+  "current_research": "20e95fba1276e6eeb5d2e3e3b2ab0c0aab4d9a3e",
+  "task_family": "memory-based class-incremental learning over frozen pretrained features",
+  "dataset": "split CIFAR-100, 10 tasks x 10 classes, frozen ImageNet features",
+  "benchmark": {
+    "name": "frozen-feature class-memory residual",
+    "primary_metric": "final_acc",
+    "metric_goal": "maximize"
+  },
+  "evaluation_source": {
+    "command": "python experiments_feat.py --backbone {r50|vitb16} --epochs 3 --seeds 10 --methods gauss-r16,tsqr-r16 --out {output}",
+    "path": "experiments_feat.py",
+    "primary_metric": "final_acc",
+    "metric_goal": "maximize",
+    "notes": "Same cached features, task order, linear head, Adam, epochs, batch size, replay budget, and paired seeds as Campaign D/F."
+  },
+  "sota_reference": [
+    {
+      "name": "gauss-r16 (R50)",
+      "metric": "final_acc",
+      "value": 0.6791,
+      "source": "explore_outputs/results_spectral_backbones.json"
+    },
+    {
+      "name": "gauss-r16 (ViT-B/16)",
+      "metric": "final_acc",
+      "value": 0.7727,
+      "source": "explore_outputs/results_spectral_backbones.json"
+    },
+    {
+      "name": "feat-oracle (R50 / ViT-B/16)",
+      "metric": "final_acc",
+      "value": 0.6849,
+      "source": "explore_outputs/results_spectral_backbones.json"
+    }
+  ],
+  "compute_budget": {
+    "max_runtime_hours": 1.5,
+    "max_executed_arms": 2,
+    "notes": "Local MPS. One candidate arm per backbone, each 10 paired seeds."
+  },
+  "candidate_ideas": [
+    {
+      "id": "tail-spectral-quantile-replay-r16",
+      "summary": "Keep 12 leading Gaussian spectral directions; replace the final four rank-16 slots with the four most heavy-tailed directions in the fixed discarded 16--63 band and replay them from an eight-quantile empirical sketch.",
+      "hypothesis": "The residual is direction-local rather than class-level elliptical: a few non-Gaussian discarded coordinates are more valuable than the final four leading Gaussian coordinates.",
+      "change_scope": "One learner subclass and one method registration; no changes to tasks, training loop, head, metrics, replay count, or baseline.",
+      "target_component": "GaussLowRank._after_task and GaussLowRank._replay_batch",
+      "expected_upside": "At least +0.003 final ACC over gauss-r16 on either backbone, paired n=10, p<0.01.",
+      "implementation_risk": 0.35,
+      "eval_risk": 0.35,
+      "rollback_ease": 0.95,
+      "estimated_runtime_cost": 0.50,
+      "single_variable_fit": 0.85
+    }
+  ],
+  "research_lookup": {
+    "source_preference": ["repo_local", "bounded_web"],
+    "queries": [
+      "continual learning feature replay quantile sketch",
+      "class incremental replay spectral quantile memory",
+      "quantile sketch latent replay continual learning"
+    ],
+    "notes": "Campaign F's bounded lookup found no direct Student-t frozen-feature replay match. TSQR has only repository-local support at entry; lack of a direct match is not a novelty claim."
+  },
+  "execution_policy": {
+    "candidate_only": true,
+    "require_smoke_before_full_run": true,
+    "kill_criterion": "If TSQR fails to improve gauss-r16 by >= 0.003 final ACC at p < 0.01 on either backbone, record FAIL and do not add rank, tail-band, or quantile-count sweeps."
+  }
+}

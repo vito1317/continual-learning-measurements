@@ -15,17 +15,21 @@ excess kurtosis in the discarded eigen-directions 16--64.
 TSQR holds the stored direction budget fixed at 16:
 
 - directions 0--11 remain Gaussian eigen-directions;
-- directions 16--19 replace directions 12--15;
+- four directions are selected per class from the fixed discarded band
+  16--63 by largest positive empirical excess kurtosis; they replace
+  directions 12--15;
 - the four retained tail directions are sampled from a fixed empirical
   quantile sketch rather than a Gaussian;
 - the remaining residual uses the unchanged diagonal Gaussian covariance.
 
 For each selected tail coordinate, the memory stores eight fixed-probability
 quantiles of its standardised class-conditional projection. Replay samples a
-uniform probability and linearly interpolates adjacent quantiles. The
-directions and quantile probabilities are fixed before execution; no
-per-backbone selection, sample-selection loop, or hyperparameter sweep is
-authorised.
+uniform probability and linearly interpolates adjacent quantiles. The tail
+band, retained counts, selection statistic, and quantile probabilities are
+fixed before execution. Selection acts only at the task-boundary summary step;
+the chosen directions themselves are already stored, so no direction indices
+or task-time selector are needed at replay. No per-backbone selection,
+sample-selection loop, or hyperparameter sweep is authorised.
 
 ## Why this is different from Campaign F
 

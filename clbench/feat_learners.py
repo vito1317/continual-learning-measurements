@@ -335,6 +335,127 @@ class StudentTResidualLowRank(GaussLowRank):
         return super().stored_bytes() + len(self.nu) * 2
 
 
+class TailSpectralQuantileReplay(GaussLowRank):
+    """Rank-16 replay with four direction-local empirical tail sketches.
+
+    Candidate-only intervention for Campaign G.  The rank-16 Gaussian summary
+    preserves the 12 leading eigen-directions.  It replaces its final four
+    slots with the most heavy-tailed directions from the fixed discarded
+    rank-16--63 band and samples those coordinates from eight-point
+    piecewise-linear quantile sketches.  All remaining directions retain the
+    baseline diagonal-Gaussian residual.
+
+    The leading/tail allocation, search band, tail slots, and quantile count
+    are fixed by the campaign; they are not exposed as tuning parameters.
+    Quantile sketches are normalized so the continuous piecewise-linear
+    inverse-CDF has mean zero and variance one.  Scaling them by the retained
+    eigenvalue therefore preserves the stored second-moment accounting.
+    """
+
+    _LEAD_RANK = 12
+    _TAIL_START = 16
+    _TAIL_STOP = 64
+    _TAIL_RANK = 4
+    _N_QUANTILES = 8
+
+    def __init__(self, *args, rank: int = 16, **kw):
+        if rank != self._LEAD_RANK + self._TAIL_RANK:
+            raise ValueError("TSQR is pre-registered only for rank=16")
+        self.quantiles: dict[int, torch.Tensor] = {}
+        self._Q = None
+        super().__init__(*args, rank=rank, **kw)
+
+    @staticmethod
+    def _unit_piecewise_quantiles(q: torch.Tensor) -> torch.Tensor:
+        """Normalize q so linear inverse-CDF interpolation has E=0 and Var=1.
+
+        ``q`` has shape (tail_rank, n_quantiles) with equally spaced
+        probability levels, including both endpoints.  The integral of a
+        linear segment and of its square have closed forms, avoiding a
+        Monte-Carlo normalization that could change the replay distribution.
+        """
+        lo, hi = q[:, :-1], q[:, 1:]
+        mean = ((lo + hi) / 2.0).mean(1, keepdim=True)
+        second = ((lo.square() + lo * hi + hi.square()) / 3.0).mean(
+            1, keepdim=True)
+        return (q - mean) / (second - mean.square()).clamp_min(1e-12).sqrt()
+
+    def _after_task(self, t, X, y, seen):
+        q_levels = torch.linspace(
+            0.0, 1.0, self._N_QUANTILES, dtype=torch.float64)
+        for c in y.unique().tolist():
+            f = X[y == c].float()
+            mu = f.mean(0)
+            self.mu[c] = mu.cpu().half()
+            # Match GaussLowRank's SVD path and unbiased covariance estimate.
+            fc = (f - mu).cpu().double()
+            _, sv, Vh = torch.linalg.svd(fc, full_matrices=False)
+            w = (sv.square() / max(len(fc) - 1, 1)).float()
+            V = Vh.float()
+            if len(w) < self._TAIL_STOP:
+                raise ValueError(
+                    f"TSQR requires at least {self._TAIL_STOP} class samples")
+
+            tail_V = V[self._TAIL_START:self._TAIL_STOP]
+            tail_coord = fc.float() @ tail_V.T
+            tail_sd = tail_coord.std(0).clamp_min(1e-8)
+            excess = (tail_coord / tail_sd).pow(4).mean(0) - 3.0
+            tail_offset = torch.topk(
+                excess.clamp_min(0), self._TAIL_RANK).indices
+            tail_idx = tail_offset + self._TAIL_START
+            lead_idx = torch.arange(self._LEAD_RANK)
+            selected = torch.cat((lead_idx, tail_idx))
+
+            self.U[c] = V[selected].contiguous().half()
+            self.S[c] = w[selected].clamp_min(0).half()
+            lr_diag = (V[selected].square() * w[selected, None]).sum(0)
+            self.var[c] = (fc.float().var(0) - lr_diag).clamp_min(0).half()
+
+            raw_q = torch.quantile(
+                fc @ V[tail_idx].double().T, q_levels, dim=0).T
+            self.quantiles[c] = self._unit_piecewise_quantiles(raw_q).half()
+        self._rebuild_cache()
+
+    def _rebuild_cache(self):
+        super()._rebuild_cache()
+        if len(self.quantiles) == len(self.mu):
+            self._Q = torch.stack(
+                [self.quantiles[c].float() for c in sorted(self.mu)]
+            ).to(self.device)
+        else:
+            self._Q = None
+
+    def _replay_batch(self, k):
+        if not self.mu:
+            return None
+        idx = torch.randint(0, len(self._cls), (k,), device=self.device)
+        mu = self._MU[idx]
+        x = mu + self._SD[idx] * torch.randn_like(mu)
+
+        z = torch.randn(k, self._LEAD_RANK, device=self.device)
+        x = x + torch.einsum(
+            "kr,krd->kd", z * self._SS[idx, :self._LEAD_RANK],
+            self._UU[idx, :self._LEAD_RANK])
+
+        q = self._Q[idx]  # (k, tail_rank, n_quantiles)
+        pos = torch.rand(k, self._TAIL_RANK, device=self.device)
+        pos = pos * (self._N_QUANTILES - 1)
+        lo = pos.floor().long()
+        hi = (lo + 1).clamp_max(self._N_QUANTILES - 1)
+        frac = pos - lo
+        q_lo = torch.gather(q, 2, lo.unsqueeze(2)).squeeze(2)
+        q_hi = torch.gather(q, 2, hi.unsqueeze(2)).squeeze(2)
+        tail_z = torch.lerp(q_lo, q_hi, frac)
+        x = x + torch.einsum(
+            "kr,krd->kd", tail_z * self._SS[idx, self._LEAD_RANK:],
+            self._UU[idx, self._LEAD_RANK:])
+        return x, self._cls[idx]
+
+    def stored_bytes(self):
+        return super().stored_bytes() + sum(
+            q.numel() * q.element_size() for q in self.quantiles.values())
+
+
 class GaussMixture(GaussReplay):
     """Per-class diagonal GMM, byte-matched against the rank-r Gaussian.
 
