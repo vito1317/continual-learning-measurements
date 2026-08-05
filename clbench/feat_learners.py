@@ -257,6 +257,84 @@ class GaussLowRank(GaussReplay):
         return b
 
 
+class StudentTResidualLowRank(GaussLowRank):
+    """Rank-r Gaussian replay with a covariance-preserving Student-t residual.
+
+    Candidate-only intervention for Campaign F.  Campaign D found an
+    oracle residual on R50/ViT that more covariance rank cannot close; Campaign
+    E ruled out byte-matched diagonal mixtures; and the residual-shape probe
+    located excess kurtosis in discarded directions.  This class changes only
+    the residual draw of ``GaussLowRank``.  The stored mean, rank-r covariance,
+    diagonal residual covariance, learner, and replay count remain identical.
+
+    For a class-specific degrees of freedom nu, let q ~ ChiSquare(nu).  The
+    draw z * sqrt((nu - 2) / q) has unit covariance, so multiplying it by the
+    existing diagonal residual standard deviation preserves the covariance
+    stored by the Gaussian baseline.  One float16 nu is stored per class.
+    """
+
+    def __init__(self, *args, nu_min: float = 5.0,
+                 nu_max: float = 200.0, **kw):
+        self.nu_min = nu_min
+        self.nu_max = nu_max
+        self.nu: dict[int, torch.Tensor] = {}
+        self._NU = None
+        super().__init__(*args, **kw)
+
+    @staticmethod
+    def _fit_nu(residual: torch.Tensor, nu_min: float,
+                nu_max: float) -> torch.Tensor:
+        """Moment-match one elliptical-tail parameter from a class residual."""
+        sd = residual.std(0).clamp_min(1e-6)
+        z = residual / sd
+        excess = (z.pow(4).mean(0) - 3.0).mean().clamp_min(0)
+        # A Student-t variable has excess kurtosis 6 / (nu - 4).  Near a
+        # Gaussian residual, use the finite upper clamp instead of infinity.
+        nu = 4.0 + 6.0 / excess.clamp_min(6.0 / (nu_max - 4.0))
+        return nu.clamp(nu_min, nu_max)
+
+    def _after_task(self, t, X, y, seen):
+        super()._after_task(t, X, y, seen)
+        for c in y.unique().tolist():
+            f = X[y == c].float().cpu()
+            centered = f - self.mu[c].float()
+            if self.rank > 0:
+                u = self.U[c].float()
+                centered = centered - (centered @ u.T) @ u
+            self.nu[c] = self._fit_nu(centered, self.nu_min,
+                                      self.nu_max).half()
+        self._rebuild_cache()
+
+    def _rebuild_cache(self):
+        super()._rebuild_cache()
+        if len(self.nu) == len(self.mu):
+            self._NU = torch.stack(
+                [self.nu[c].float() for c in sorted(self.mu)]
+            ).to(self.device)
+        else:
+            self._NU = None
+
+    def _replay_batch(self, k):
+        if not self.mu:
+            return None
+        idx = torch.randint(0, len(self._cls), (k,), device=self.device)
+        mu = self._MU[idx]
+        nu = self._NU[idx].clamp(self.nu_min, self.nu_max)
+        # torch._standard_gamma(a) is Gamma(a, 1); 2*Gamma(nu/2, 1)
+        # is ChiSquare(nu).  The scale below preserves residual covariance.
+        q = 2.0 * torch._standard_gamma(nu / 2.0)
+        tail_scale = ((nu - 2.0) / q.clamp_min(1e-8)).sqrt().unsqueeze(1)
+        x = mu + self._SD[idx] * torch.randn_like(mu) * tail_scale
+        if self._UU is not None:
+            z = torch.randn(k, self._SS.shape[1], device=self.device)
+            x = x + torch.einsum("kr,krd->kd", z * self._SS[idx],
+                                 self._UU[idx])
+        return x, self._cls[idx]
+
+    def stored_bytes(self):
+        return super().stored_bytes() + len(self.nu) * 2
+
+
 class GaussMixture(GaussReplay):
     """Per-class diagonal GMM, byte-matched against the rank-r Gaussian.
 
