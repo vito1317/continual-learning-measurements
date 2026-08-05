@@ -1,1 +1,37 @@
   seed 0 gmm-k4         final 0.6332 avg 0.7356 bytes 3,277,600  (162s)
+  seed 0 gmm-k8         final 0.6368 avg 0.7393 bytes 6,555,200  (208s)
+  seed 0 gmm-k16        final 0.6464 avg 0.7435 bytes 13,110,400  (271s)
+  seed 1 gmm-k4         final 0.6386 avg 0.7299 bytes 3,277,600  (216s)
+  seed 1 gmm-k8         final 0.6438 avg 0.7329 bytes 6,555,200  (170s)
+  seed 1 gmm-k16        final 0.6538 avg 0.7407 bytes 13,110,400  (192s)
+  seed 2 gmm-k4         final 0.6428 avg 0.7467 bytes 3,277,600  (180s)
+  seed 2 gmm-k8         final 0.6467 avg 0.7514 bytes 6,555,200  (179s)
+  seed 2 gmm-k16        final 0.6566 avg 0.7566 bytes 13,110,400  (234s)
+  seed 3 gmm-k4         final 0.6406 avg 0.7434 bytes 3,277,600  (149s)
+  seed 3 gmm-k8         final 0.6453 avg 0.7462 bytes 6,555,200  (134s)
+  seed 3 gmm-k16        final 0.6479 avg 0.7521 bytes 13,110,400  (149s)
+  seed 4 gmm-k4         final 0.6506 avg 0.7361 bytes 3,277,600  (171s)
+  seed 4 gmm-k8         final 0.6546 avg 0.7381 bytes 6,555,200  (154s)
+  seed 4 gmm-k16        final 0.6554 avg 0.7411 bytes 13,110,400  (258s)
+  seed 5 gmm-k4         final 0.6370 avg 0.7498 bytes 3,277,600  (175s)
+  seed 5 gmm-k8         final 0.6418 avg 0.7525 bytes 6,555,200  (193s)
+  seed 5 gmm-k16        final 0.6497 avg 0.7576 bytes 13,110,400  (193s)
+  seed 6 gmm-k4         final 0.6410 avg 0.7462 bytes 3,277,600  (189s)
+  seed 6 gmm-k8         final 0.6414 avg 0.7498 bytes 6,555,200  (216s)
+  seed 6 gmm-k16        final 0.6478 avg 0.7537 bytes 13,110,400  (188s)
+  seed 7 gmm-k4         final 0.6421 avg 0.7533 bytes 3,277,600  (149s)
+  seed 7 gmm-k8         final 0.6383 avg 0.7558 bytes 6,555,200  (141s)
+  seed 7 gmm-k16        final 0.6495 avg 0.7602 bytes 13,110,400  (153s)
+  seed 8 gmm-k4         final 0.6459 avg 0.7370 bytes 3,277,600  (145s)
+  seed 8 gmm-k8         final 0.6510 avg 0.7408 bytes 6,555,200  (149s)
+  seed 8 gmm-k16        final 0.6571 avg 0.7459 bytes 13,110,400  (163s)
+  seed 9 gmm-k4         final 0.6372 avg 0.7340 bytes 3,277,600  (150s)
+  seed 9 gmm-k8         final 0.6435 avg 0.7399 bytes 6,555,200  (156s)
+  seed 9 gmm-k16        final 0.6454 avg 0.7430 bytes 13,110,400  (158s)
+
+=== split CIFAR-100, frozen r50 features, class-IL, 10 seeds ===
+gmm-k4         final 0.6409 +/- 0.0049   bytes 3,277,600
+gmm-k8         final 0.6443 +/- 0.0054   bytes 6,555,200
+gmm-k16        final 0.6510 +/- 0.0044   bytes 13,110,400
+
+wrote explore_outputs/results_gmm_r50.json
