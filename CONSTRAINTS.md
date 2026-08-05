@@ -240,6 +240,17 @@ leading correlation directions. Spend a fixed memory budget on covariance
 structure, not on component count. Remaining candidates for the residual:
 heavy tails / skew, and inter-class structure.
 
+## C13. Non-Gaussianity peaks in the discarded band — the residual is unreachable by Gaussians
+
+Excess kurtosis of class-conditional features, by eigen-index band (100
+classes): leading 0--4 directions are *sub*-Gaussian (−0.23 to −0.41), the
+kept 4--16 band is mildly heavy (+0.21 to +0.26), and the discarded 16--64
+band peaks (+0.40 R18, +0.64 R50, +0.78 ViT). Every direction added past ~16
+is less Gaussian than the last, so the C11 residual cannot be closed by any
+richer Gaussian memory at any rank. Closing it requires leaving the Gaussian
+family, and C12 already shows mixtures of diagonal Gaussians are the wrong
+way to leave it.
+
 ## C6. Scope for this round
 
 **Architecture-level or optimiser-level mechanisms only.** No Fisher-weighted

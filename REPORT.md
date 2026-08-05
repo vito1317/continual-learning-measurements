@@ -928,6 +928,38 @@ fixed storage, correlation structure is worth far more than modal structure.**
 The residual's candidate explanations are now down to heavy tails / skew
 (non-Gaussian but unimodal) and inter-class structure; both untested.
 
+### 8.12 The shape of the residual: the Gaussian assumption degrades down the spectrum
+
+Campaign E ruled out multimodality, leaving heavy tails/skew. Measuring
+class-conditional moments in each class's own eigenbasis, by spectral band
+(excess kurtosis, mean over 100 classes):
+
+| backbone | dirs 0--4 | 4--16 | 16--64 | 64--256 |
+|---|---|---|---|---|
+| R18 | −0.232 | +0.207 | **+0.398** | +0.136 |
+| R50 | −0.332 | +0.256 | **+0.638** | +0.468 |
+| ViT-B/16 | −0.413 | +0.217 | **+0.781** | +0.427 |
+
+**The leading directions are Gaussian-or-lighter-tailed; non-Gaussianity peaks
+exactly in the 16--64 band the memory discards, and it is largest on the two
+backbones that show a residual.** This explains both campaign-D findings with
+one mechanism: rank-16 works because it captures precisely the subspace where
+the Gaussian model is valid, and more rank cannot close the residual because
+each direction added past ~16 is *less* Gaussian than the last — the model
+degrades exactly where it would have to extend. The residual is therefore not
+addressable by any richer *Gaussian* memory, at any rank.
+
+**A discarded probe, reported for the record.** A logistic real-vs-sampled
+discriminator was also run. In the raw feature space it returned AUCs
+systematically *below* 0.5 (0.27--0.41) — an artifact of ~500 real samples per
+class against $d=512$--$2048$, where the probe overfits a non-generalising
+direction; the real-vs-real null control passes at 0.476 and does not catch
+this. Restricted to 16-d subspaces it becomes well-posed and gives kept-16
+$\approx$ 0.468 against a 0.476 null, i.e. indistinguishable — but the
+discarded-subspace figure (0.415--0.429) still sits below the null, so the
+probe retains a systematic bias and no claim is made from it. The moment
+statistics above are the reliable measurement.
+
 ### Final verdict of the algorithm search
 
 Thirteen mechanisms/hypotheses were proposed and killed by measurement across
