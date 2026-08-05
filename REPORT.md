@@ -901,6 +901,33 @@ formula predicting the saturation rank. That remains future work, and the
 §8.9/8.10 head- and backbone-scoping shows why single-setting claims here
 should be distrusted by default.
 
+### 8.11 Campaign E: the residual is not multimodality
+
+Campaign D left a ~0.5-point residual on R50/ViT that more covariance rank
+cannot close — a Gaussian-family limit. The obvious candidate is multimodal
+class-conditionals. Pre-registered bar: a per-class diagonal GMM at byte
+parity with rank-16 beats it by >= +0.003, p<0.01, on either backbone.
+(Mechanism is published — Continual GMM Distribution Modeling; arXiv:2307.04094;
+multi-prototype latent replay — so this is a measurement, not a proposal.)
+
+| backbone | rank-16 | GMM k=4 | k=8 | k=16 | oracle |
+|---|---|---|---|---|---|
+| R50 | **0.6791** (7.4 MB) | 0.6409 | 0.6443 (6.6 MB) | 0.6510 (13.1 MB) | 0.6849 |
+| ViT-B/16 | **0.7727** (2.8 MB) | 0.7508 | 0.7583 (2.5 MB) | 0.7633 (4.9 MB) | 0.7808 |
+
+**FAIL, decisively and in the wrong direction.** At byte parity the mixture
+loses 3.5 points on R50 and 1.5 on ViT (0/10 seeds, p<0.01); doubling its
+budget to k=16 still leaves it 2.8 and 0.9 points behind. The bar was +0.003;
+the measurement is −0.035.
+
+Mechanically this is coherent: every mixture component here is diagonal, so
+the model approximates the class distribution with axis-aligned blobs, whereas
+rank-16 spends its bytes directly on the leading correlation directions. **At
+fixed storage, correlation structure is worth far more than modal structure.**
+
+The residual's candidate explanations are now down to heavy tails / skew
+(non-Gaussian but unimodal) and inter-class structure; both untested.
+
 ### Final verdict of the algorithm search
 
 Thirteen mechanisms/hypotheses were proposed and killed by measurement across

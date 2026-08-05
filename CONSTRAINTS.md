@@ -229,6 +229,17 @@ Rank saturates at ~16 everywhere, but on R50/ViT a ~0.5-pt residual survives
 that more rank cannot close — a Gaussian-family limit, not a rank limit. Any
 "distribution memory is solved" claim must state its backbone.
 
+## C12. At fixed bytes, correlation beats modality
+
+The C11 residual (~0.5 pt on R50/ViT, unreachable by more rank) is **not**
+multimodality. Byte-matched per-class diagonal GMMs lose to rank-16 by 3.5 pts
+(R50) and 1.5 pts (ViT), 0/10 seeds, p<0.01; at double the budget they are
+still 2.8 / 0.9 behind. Diagonal mixture components can only tile a
+distribution with axis-aligned blobs; rank-r spends the same bytes on the
+leading correlation directions. Spend a fixed memory budget on covariance
+structure, not on component count. Remaining candidates for the residual:
+heavy tails / skew, and inter-class structure.
+
 ## C6. Scope for this round
 
 **Architecture-level or optimiser-level mechanisms only.** No Fisher-weighted

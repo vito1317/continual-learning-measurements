@@ -3,3 +3,35 @@
   seed 0 gmm-k16        final 0.7617 avg 0.8343 bytes 4,918,400  (151s)
   seed 1 gmm-k4         final 0.7488 avg 0.8230 bytes 1,229,600  (141s)
   seed 1 gmm-k8         final 0.7578 avg 0.8293 bytes 2,459,200  (136s)
+  seed 1 gmm-k16        final 0.7633 avg 0.8318 bytes 4,918,400  (155s)
+  seed 2 gmm-k4         final 0.7506 avg 0.8267 bytes 1,229,600  (149s)
+  seed 2 gmm-k8         final 0.7551 avg 0.8292 bytes 2,459,200  (134s)
+  seed 2 gmm-k16        final 0.7570 avg 0.8336 bytes 4,918,400  (138s)
+  seed 3 gmm-k4         final 0.7499 avg 0.8273 bytes 1,229,600  (133s)
+  seed 3 gmm-k8         final 0.7541 avg 0.8332 bytes 2,459,200  (153s)
+  seed 3 gmm-k16        final 0.7637 avg 0.8365 bytes 4,918,400  (159s)
+  seed 4 gmm-k4         final 0.7540 avg 0.8173 bytes 1,229,600  (159s)
+  seed 4 gmm-k8         final 0.7628 avg 0.8243 bytes 2,459,200  (160s)
+  seed 4 gmm-k16        final 0.7690 avg 0.8281 bytes 4,918,400  (173s)
+  seed 5 gmm-k4         final 0.7486 avg 0.8314 bytes 1,229,600  (188s)
+  seed 5 gmm-k8         final 0.7542 avg 0.8372 bytes 2,459,200  (155s)
+  seed 5 gmm-k16        final 0.7631 avg 0.8423 bytes 4,918,400  (159s)
+  seed 6 gmm-k4         final 0.7509 avg 0.8289 bytes 1,229,600  (168s)
+  seed 6 gmm-k8         final 0.7579 avg 0.8350 bytes 2,459,200  (157s)
+  seed 6 gmm-k16        final 0.7624 avg 0.8392 bytes 4,918,400  (156s)
+  seed 7 gmm-k4         final 0.7514 avg 0.8304 bytes 1,229,600  (162s)
+  seed 7 gmm-k8         final 0.7561 avg 0.8371 bytes 2,459,200  (144s)
+  seed 7 gmm-k16        final 0.7632 avg 0.8410 bytes 4,918,400  (149s)
+  seed 8 gmm-k4         final 0.7607 avg 0.8244 bytes 1,229,600  (164s)
+  seed 8 gmm-k8         final 0.7688 avg 0.8293 bytes 2,459,200  (164s)
+  seed 8 gmm-k16        final 0.7709 avg 0.8350 bytes 4,918,400  (205s)
+  seed 9 gmm-k4         final 0.7447 avg 0.8203 bytes 1,229,600  (197s)
+  seed 9 gmm-k8         final 0.7578 avg 0.8274 bytes 2,459,200  (171s)
+  seed 9 gmm-k16        final 0.7586 avg 0.8312 bytes 4,918,400  (172s)
+
+=== split CIFAR-100, frozen vitb16 features, class-IL, 10 seeds ===
+gmm-k4         final 0.7508 +/- 0.0042   bytes 1,229,600
+gmm-k8         final 0.7583 +/- 0.0045   bytes 2,459,200
+gmm-k16        final 0.7633 +/- 0.0042   bytes 4,918,400
+
+wrote explore_outputs/results_gmm_vit.json
