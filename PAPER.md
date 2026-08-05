@@ -7,9 +7,9 @@ every kill criterion below was pre-registered before its experiment ran.*
 ## Abstract
 
 We report a systematic, measurement-first search for continual-learning (CL)
-algorithms in which fourteen mechanisms were proposed and killed by
+algorithms in which fifteen mechanisms were proposed and eliminated by
 pre-registered experiments — and argue that the measurements are worth more
-than a fifteenth method. Four findings re-rank the field's standard tools.
+than a sixteenth method. Four findings re-rank the field's standard tools.
 **(1) The damage model behind regularisation-based CL does not predict
 forgetting.** Across 40 task boundaries, the quantity EWC penalises correlates
 r = −0.01 with the true loss increase; even the exact second-order expansion

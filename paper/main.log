@@ -366,66 +366,137 @@ Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
 \@thisruleclass=\count298
 \@lastruleclass=\count299
 \@thisrulewidth=\dimen174
+) (array.sty
+Package: array 2021/10/04 v2.5f Tabular extension package (FMi)
+\col@sep=\dimen175
+\ar@mcellbox=\box64
+\extrarowheight=\dimen176
+\NC@list=\toks23
+\extratabsurround=\skip85
+\backup@length=\skip86
+\ar@cellbox=\box65
 ) (l3backend-xetex.def
 File: l3backend-xetex.def 2022-02-07 L3 backend support: XeTeX
 \c__kernel_sys_dvipdfmx_version_int=\count300
 \l__color_backend_stack_int=\count301
 \g__color_backend_stack_int=\count302
 \g__graphics_track_int=\count303
-\l__pdf_internal_box=\box64
+\l__pdf_internal_box=\box66
 \g__pdf_backend_object_int=\count304
 \g__pdf_backend_annotation_int=\count305
 \g__pdf_backend_link_int=\count306
-) (main.aux)
+)
+(main.aux)
 \openout1 = `main.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 24.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 23.
 LaTeX Font Info:    Trying to load font information for TS1+cmr on input line 2
-4.
-
-(ts1cmr.fd
+3.
+ (ts1cmr.fd
 File: ts1cmr.fd 2019/12/16 v2.5j Standard LaTeX font definitions
 )
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 24.
-LaTeX Font Info:    ... okay on input line 24.
-Package hyperref Info: Link coloring ON on input line 24.
-LaTeX Info: Redefining \ref on input line 24.
-LaTeX Info: Redefining \pageref on input line 24.
-LaTeX Info: Redefining \nameref on input line 24.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for TU/lmr/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 23.
+LaTeX Font Info:    ... okay on input line 23.
+Package hyperref Info: Link coloring ON on input line 23.
+LaTeX Info: Redefining \ref on input line 23.
+LaTeX Info: Redefining \pageref on input line 23.
+LaTeX Info: Redefining \nameref on input line 23.
  (main.out) (main.out)
 \@outlinefile=\write3
 \openout3 = `main.out'.
 
-LaTeX Font Info:    Trying to load font information for U+msa on input line 35.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 34.
 
  (umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 35.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 34.
 
  (umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 ) [1
 
-] [2] [3] [4] (main.bbl [5]) [6] (main.aux)
+] [2]
+[3] [4] [5] [6]
+Underfull \vbox (badness 4120) has occurred while \output is active []
+
+ [7]
+Underfull \vbox (badness 3209) has occurred while \output is active []
+
+ [8]
+Underfull \hbox (badness 10000) in paragraph at lines 536--536
+[]|\TU/lmr/m/n/10 Novelty or mechanism
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 536--539
+[]|\TU/lmr/m/n/10 Prior-art duplication, miscali-
+ []
+
+
+Underfull \hbox (badness 1072) in paragraph at lines 536--539
+\TU/lmr/m/n/10 brated control, or a null-space
+ []
+
+
+Underfull \hbox (badness 2096) in paragraph at lines 536--539
+\TU/lmr/m/n/10 intervention that cannot affect
+ []
+
+
+Underfull \hbox (badness 2318) in paragraph at lines 536--539
+\TU/lmr/m/n/10 row-space movement associated
+ []
+
+
+Underfull \hbox (badness 2894) in paragraph at lines 539--540
+\TU/lmr/m/n/10 FBG+EWC, Fisher trans-
+ []
+
+
+Underfull \hbox (badness 1107) in paragraph at lines 539--540
+\TU/lmr/m/n/10 forms, $\OML/cmm/m/it/10 ^^L[]$ \TU/lmr/m/n/10 control, delayed
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 543--544
+[]|\TU/lmr/m/n/10 Single-state condensation,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 543--544
+\TU/lmr/m/n/10 trajectory/neighbourhood
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 543--544
+\TU/lmr/m/n/10 condensation, feature-
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 543--544
+\TU/lmr/m/n/10 prototype condensation,
+ []
+
+[9] (main.bbl [10]) [11] (main.aux)
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: BA209F0CE628130D9FA518BA7B46ECBB;1863.
+(rerunfilecheck)             Checksum: CD7819A7370F106D00BE844647F68AFC;4294.
  )
-Output written on main.xdv (6 pages, 164708 bytes).
+Output written on main.xdv (11 pages, 300524 bytes).

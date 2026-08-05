@@ -1,18 +1,19 @@
-# JMLR submission source
+# JMLR paper source
 
-`main.tex` is written against the JMLR article format (`jmlr2e.sty`).
+`main.tex` uses the maintained CTAN `jmlr` class. The older `jmlr2e.sty` route
+is not used or vendored.
 
-## Missing style file
+## Build
 
-`jmlr2e.sty` is not vendored here: jmlr.org/format/jmlr2e.sty returned 404 at
-the time of writing. Obtain it from the JMLR author-instructions page, or
-install the CTAN `jmlr` bundle, and place it in this directory. Then:
+The checked-in `main.pdf` is an 11-page build of the current source. It was
+compiled with Tectonic:
 
-    pdflatex main && bibtex main && pdflatex main && pdflatex main
+    tectonic --keep-logs --keep-intermediates main.tex
 
-No LaTeX toolchain was available in the authoring environment, so the source
-has been checked structurally (balanced environments and braces, every
-citation key resolved against refs.bib, no orphan entries) but not compiled.
+The build resolves the BibTeX bibliography automatically. The current source
+has no overfull boxes or unresolved citations/references; the remaining
+underfull-box notices come from deliberate paragraph wrapping in the
+three-column failure-ledger table.
 
 ## Provenance
 
