@@ -962,12 +962,13 @@ statistics above are the reliable measurement.
 
 ### Final verdict of the algorithm search
 
-Thirteen mechanisms/hypotheses were proposed and killed by measurement across
-this project: REC, CLASP, TARC (round 1); FBG-solo, periodic regauge, MFBG
-unclamped and clamped (rounds 2); Fisher transforms F^p and rank(F); β₂ as a
-knob; the free window; the boundary-transient hypothesis; pixel condensation
-in four variants; FBG+ER. **None cleared its pre-registered bar. The final
-answer to "is there a novel algorithm with a positive result" is no.**
+Fifteen candidate mechanisms were proposed and eliminated by measurement across
+this project. The reconciled, one-per-intervention ledger is in
+[`METHODS_ATTEMPTS.md`](METHODS_ATTEMPTS.md): REC, CLASP, TARC; FBG, periodic
+regauging, MFBG, FBG+EWC, Fisher-transformed EWC, β₂ control, delayed onset,
+and optimizer-state reset; three condensation variants; and FBG+ER. **None
+cleared its pre-registered bar. The final answer to "is there a novel algorithm
+with a positive result" is no.**
 
 What the search produced instead is the map: the damage-model autopsy (§7),
 the exchange rate (EWC ≈ 50 images at 20× the storage), the ceiling
