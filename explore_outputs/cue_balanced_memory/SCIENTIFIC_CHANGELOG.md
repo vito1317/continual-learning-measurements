@@ -28,3 +28,11 @@ The fixed seed-0 full training path returned `gauss-r16=0.6778` and
 implementation smoke rather than a statistical result. It authorises the
 fixed paired ten-seed R50 arm and no modification to the candidate.
 
+## 2026-08-06 — R50 arm completed
+
+Across paired seeds 0--9, CBGR changes R50 final accuracy by -0.00080 against
+`gauss-r16` (SD 0.00494, two-sided paired \(t=-0.5123\), \(p=0.6208\)).
+The smoke gain did not replicate. R50 fails the success rule but is a
+high-variance null rather than a decisive directional failure, so the
+pre-authorised ViT-B/16 arm remains necessary before closing Campaign I.
+
