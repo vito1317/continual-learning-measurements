@@ -22,7 +22,8 @@ import torch
 from clbench.feat_learners import (FeatER, FeatOracle, GaussLowRank,
                                    GaussMixture, GaussReplay, HeadFinetune,
                                    StudentTResidualLowRank,
-                                   TailSpectralQuantileReplay)
+                                   TailSpectralQuantileReplay,
+                                   CueBalancedGaussReplay)
 from clbench.harness import set_seed
 from clbench.pretrained import split_cifar100_feat
 
@@ -39,6 +40,7 @@ METHODS = {
     "gauss-r16": (GaussLowRank, {"rank": 16}),
     "student-t-r16": (StudentTResidualLowRank, {"rank": 16}),
     "tsqr-r16": (TailSpectralQuantileReplay, {"rank": 16}),
+    "cbgr-r16": (CueBalancedGaussReplay, {"rank": 16}),
     "gauss-r64": (GaussLowRank, {"rank": 64}),
     "gauss-r256": (GaussLowRank, {"rank": 256}),
     "gmm-k4": (GaussMixture, {"k_comp": 4}),

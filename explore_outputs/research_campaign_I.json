@@ -1,0 +1,72 @@
+{
+  "current_research": "d06bcb1",
+  "task_family": "memory-based class-incremental learning over frozen pretrained features",
+  "dataset": "split CIFAR-100, 10 tasks x 10 classes, frozen ImageNet features",
+  "benchmark": {
+    "name": "frozen-feature class-memory residual",
+    "primary_metric": "final_acc",
+    "metric_goal": "maximize"
+  },
+  "evaluation_source": {
+    "command": "python experiments_feat.py --backbone {r50|vitb16} --epochs 3 --seeds 10 --methods gauss-r16,cbgr-r16 --out {output}",
+    "path": "experiments_feat.py",
+    "primary_metric": "final_acc",
+    "metric_goal": "maximize",
+    "notes": "Same cached features, class order, linear head, Adam, epochs, batch size, replay count, and paired seeds as Campaign D/F/G."
+  },
+  "sota_reference": [
+    {
+      "name": "gauss-r16 (R50)",
+      "metric": "final_acc",
+      "value": 0.6791,
+      "source": "explore_outputs/results_spectral_backbones.json"
+    },
+    {
+      "name": "gauss-r16 (ViT-B/16)",
+      "metric": "final_acc",
+      "value": 0.7727,
+      "source": "explore_outputs/results_spectral_backbones.json"
+    },
+    {
+      "name": "feat-oracle (R50 / ViT-B/16)",
+      "metric": "final_acc",
+      "value": 0.6849,
+      "source": "explore_outputs/results_spectral_backbones.json"
+    }
+  ],
+  "compute_budget": {
+    "max_runtime_hours": 2.0,
+    "max_executed_arms": 2,
+    "notes": "Local MPS. One candidate arm per backbone, each 10 paired seeds."
+  },
+  "candidate_ideas": [
+    {
+      "id": "cue-balanced-gaussian-replay-r16",
+      "summary": "Keep the exact rank-16 Gaussian memory and class-uniform replay labels. For an old label activated by the current minibatch, draw four Gaussian candidates and replay the one most cosine-similar to that class's strongest activating input; unactivated labels replay the first ordinary Gaussian draw.",
+      "hypothesis": "The remaining oracle gap is caused by missing query-relevant old samples, not by a missing marginal summary. Within-class cue conditioning can sharpen active boundaries without QECM's class-coverage collapse.",
+      "change_scope": "One learner subclass, one transient query hook, and one method registration; no changes to stored state, tasks, head, optimizer, metrics, replay count, or baseline.",
+      "target_component": "GaussLowRank replay read operation",
+      "expected_upside": "At least +0.003 final ACC over gauss-r16 on either backbone, paired n=10, p<0.01.",
+      "implementation_risk": 0.30,
+      "eval_risk": 0.35,
+      "rollback_ease": 0.98,
+      "estimated_runtime_cost": 0.50,
+      "single_variable_fit": 0.90
+    }
+  ],
+  "research_lookup": {
+    "source_preference": ["repo_local", "bounded_web"],
+    "queries": [
+      "continual learning query conditioned replay",
+      "continual learning balanced hard replay memory",
+      "continual learning boundary sample selection"
+    ],
+    "notes": "Campaign H's bounded lookup found substantial boundary/sample-selection prior art. CBGR makes no novelty claim; its narrow test is query-conditioned selection inside an otherwise identical, class-balanced generative feature replay distribution."
+  },
+  "execution_policy": {
+    "candidate_only": true,
+    "require_smoke_before_full_run": true,
+    "kill_criterion": "If CBGR fails to improve gauss-r16 by >= 0.003 final ACC at p < 0.01 on either backbone, record FAIL and do not add candidate-count, similarity, or activation-threshold sweeps."
+  }
+}
+

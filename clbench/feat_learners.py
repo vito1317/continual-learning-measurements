@@ -56,6 +56,10 @@ class FeatLearner:
                 yb = y[perm[i:i + self.batch]]
                 self.opt.zero_grad()
                 loss = self._ce_seen(self.model(xb), yb, seen)
+                # Candidate memory readers can inspect this detached
+                # training-time key. Existing learners ignore it, leaving
+                # their replay distribution unchanged.
+                self._replay_query = xb.detach()
                 rb = self._replay_batch(self.batch)
                 if rb is not None:
                     xr, yr = rb
@@ -454,6 +458,78 @@ class TailSpectralQuantileReplay(GaussLowRank):
     def stored_bytes(self):
         return super().stored_bytes() + sum(
             q.numel() * q.element_size() for q in self.quantiles.values())
+
+
+class CueBalancedGaussReplay(GaussLowRank):
+    """Class-balanced Gaussian replay with cue-conditioned within-class reads.
+
+    Candidate-only intervention for Campaign I.  The rank-16 Gaussian state,
+    replay-label distribution, learner, and loss are identical to
+    ``GaussLowRank``.  A detached current minibatch identifies which old
+    labels are currently most activated.  Only for those labels, replay
+    selects the most cue-similar feature among four Gaussian draws.  All other
+    labels return their first ordinary draw, preserving broad old-class
+    coverage.
+
+    The candidate count is fixed by the campaign.  It adds no stored state and
+    no task identifier at inference.
+    """
+
+    _N_CANDIDATES = 4
+
+    def __init__(self, *args, rank: int = 16, **kw):
+        if rank != 16:
+            raise ValueError("CBGR is pre-registered only for rank=16")
+        super().__init__(*args, rank=rank, **kw)
+
+    def _gaussian_draw(self, idx: torch.Tensor) -> torch.Tensor:
+        k = len(idx)
+        x = self._MU[idx] + self._SD[idx] * torch.randn(
+            k, self.dim, device=self.device)
+        if self._UU is not None:
+            z = torch.randn(k, self._SS.shape[1], device=self.device)
+            x = x + torch.einsum("kr,krd->kd", z * self._SS[idx],
+                                 self._UU[idx])
+        return x
+
+    @torch.no_grad()
+    def _replay_batch(self, k):
+        if not self.mu:
+            return None
+        idx = torch.randint(0, len(self._cls), (k,), device=self.device)
+        # Draw the ordinary baseline feature first. Labels without a cue
+        # return this tensor exactly; extra draws occur only afterwards.
+        x = self._gaussian_draw(idx)
+        query = getattr(self, "_replay_query", None)
+        if query is None or len(query) == 0:
+            return x, self._cls[idx]
+
+        old_logits = self.model(query).index_select(1, self._cls)
+        winning_logit, winners = old_logits.max(1)
+        cue_rows = torch.full(
+            (len(self._cls),), -1, dtype=torch.long, device=self.device)
+        for old_idx in range(len(self._cls)):
+            rows = (winners == old_idx).nonzero(as_tuple=False).flatten()
+            if len(rows):
+                cue_rows[old_idx] = rows[winning_logit[rows].argmax()]
+
+        cue_for_replay = cue_rows[idx]
+        active = cue_for_replay >= 0
+        if not active.any():
+            return x, self._cls[idx]
+
+        positions = active.nonzero(as_tuple=False).flatten()
+        candidates = [x[positions]]
+        for _ in range(1, self._N_CANDIDATES):
+            candidates.append(self._gaussian_draw(idx[positions]))
+        choices = torch.stack(candidates)                  # (4, active, d)
+        cues = query[cue_for_replay[positions]]
+        similarity = F.cosine_similarity(
+            choices, cues.unsqueeze(0), dim=2, eps=1e-8)
+        best = similarity.argmax(0)
+        x[positions] = choices[
+            best, torch.arange(len(positions), device=self.device)]
+        return x, self._cls[idx]
 
 
 class GaussMixture(GaussReplay):
