@@ -56,6 +56,10 @@ class FeatLearner:
                 yb = y[perm[i:i + self.batch]]
                 self.opt.zero_grad()
                 loss = self._ce_seen(self.model(xb), yb, seen)
+                # Some candidate memory mechanisms use the current minibatch
+                # as a read query. Existing learners ignore this detached
+                # transient state, so their replay distribution is unchanged.
+                self._replay_query = xb.detach()
                 rb = self._replay_batch(self.batch)
                 if rb is not None:
                     xr, yr = rb
@@ -454,6 +458,115 @@ class TailSpectralQuantileReplay(GaussLowRank):
     def stored_bytes(self):
         return super().stored_bytes() + sum(
             q.numel() * q.element_size() for q in self.quantiles.values())
+
+
+class QueryEvokedComplementaryMemory(GaussLowRank):
+    """Dual-trace feature memory with query-conditioned episodic recall.
+
+    Candidate-only intervention for Campaign H.  A class retains a rank-12
+    Gaussian semantic trace plus four real feature episodes selected to cover
+    the semantic trace's residual subspace.  During training, half of replay
+    remains uniformly sampled from the Gaussian trace.  The other half is
+    recalled from the old class whose current logit is largest for each
+    incoming feature, using the closest stored episode from that class.
+
+    The fixed rank/anchor split matches the rank-16 Gaussian's leading-order
+    f16 storage: ``mu + diag + 12 directions + 4 episodes``.  The query is a
+    detached, training-only read key; no task identifier or episodic lookup is
+    used at inference.
+    """
+
+    _SEMANTIC_RANK = 12
+    _N_EPISODES = 4
+
+    def __init__(self, *args, rank: int = _SEMANTIC_RANK, **kw):
+        if rank != self._SEMANTIC_RANK:
+            raise ValueError("QECM is pre-registered only for rank=12")
+        self.episodes: dict[int, torch.Tensor] = {}
+        self._EPISODES = None
+        super().__init__(*args, rank=rank, **kw)
+
+    @staticmethod
+    def _residual_farthest_first(
+            features: torch.Tensor, mu: torch.Tensor,
+            directions: torch.Tensor, n_select: int) -> torch.Tensor:
+        """Return representative row indices in the low-rank residual space."""
+        residual = features - mu
+        residual = residual - (residual @ directions.T) @ directions
+        first = residual.square().sum(1).argmin()
+        chosen = [first]
+        min_dist = (residual - residual[first]).square().sum(1)
+        for _ in range(1, n_select):
+            nxt = min_dist.argmax()
+            chosen.append(nxt)
+            min_dist = torch.minimum(
+                min_dist, (residual - residual[nxt]).square().sum(1))
+        return torch.as_tensor(chosen, dtype=torch.long)
+
+    def _after_task(self, t, X, y, seen):
+        super()._after_task(t, X, y, seen)
+        for c in y.unique().tolist():
+            f = X[y == c].float().cpu()
+            idx = self._residual_farthest_first(
+                f, self.mu[c].float(), self.U[c].float(), self._N_EPISODES)
+            self.episodes[c] = f[idx].half()
+        self._rebuild_cache()
+
+    def _rebuild_cache(self):
+        super()._rebuild_cache()
+        if len(self.episodes) == len(self.mu):
+            self._EPISODES = torch.stack(
+                [self.episodes[c].float() for c in sorted(self.mu)]
+            ).to(self.device)
+        else:
+            self._EPISODES = None
+
+    def _gaussian_replay(self, k):
+        idx = torch.randint(0, len(self._cls), (k,), device=self.device)
+        x = self._MU[idx] + self._SD[idx] * torch.randn(
+            k, self.dim, device=self.device)
+        if self._UU is not None:
+            z = torch.randn(k, self._SS.shape[1], device=self.device)
+            x = x + torch.einsum("kr,krd->kd", z * self._SS[idx],
+                                 self._UU[idx])
+        return x, self._cls[idx]
+
+    @torch.no_grad()
+    def _replay_batch(self, k):
+        if not self.mu:
+            return None
+        n_episode = k // 2
+        n_gaussian = k - n_episode
+        query = getattr(self, "_replay_query", None)
+        if query is None or len(query) == 0:
+            return self._gaussian_replay(k)
+
+        # Each incoming feature evokes its most active old class.  That class
+        # supplies the episode most similar to the query; no target labels
+        # from the incoming task enter the lookup.
+        query = query[:n_episode]
+        if len(query) < n_episode:
+            repeats = (n_episode + len(query) - 1) // len(query)
+            query = query.repeat(repeats, 1)[:n_episode]
+        old_logits = self.model(query).index_select(1, self._cls)
+        old_idx = old_logits.argmax(1)
+        episodes = self._EPISODES[old_idx]                 # (k/2, 4, d)
+        similarity = F.cosine_similarity(
+            episodes, query.unsqueeze(1), dim=2, eps=1e-8)
+        episode_idx = similarity.argmax(1)
+        x_episode = episodes[
+            torch.arange(n_episode, device=self.device), episode_idx]
+        y_episode = self._cls[old_idx]
+
+        x_gaussian, y_gaussian = self._gaussian_replay(n_gaussian)
+        x = torch.cat((x_episode, x_gaussian))
+        y = torch.cat((y_episode, y_gaussian))
+        perm = torch.randperm(k, device=self.device)
+        return x[perm], y[perm]
+
+    def stored_bytes(self):
+        return super().stored_bytes() + sum(
+            a.numel() * a.element_size() for a in self.episodes.values())
 
 
 class GaussMixture(GaussReplay):
