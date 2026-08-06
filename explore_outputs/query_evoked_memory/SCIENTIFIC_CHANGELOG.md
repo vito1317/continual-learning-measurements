@@ -20,3 +20,13 @@ invariants only; it is not a learning result.
 The next authorised action is one paired R50 seed through the unchanged
 training harness.
 
+## 2026-08-06 — R50 smoke rejected the candidate
+
+The paired seed-0 R50 run returned `gauss-r16=0.6778` and
+`qecm-r12a4=0.6445`, a -0.0333 difference. This is a decisive directional
+failure at the smoke gate, so Campaign H does not proceed to the ten-seed R50
+or ViT-B/16 arms. The likely mechanism is loss of class coverage: half of
+replay is routed to the small subset of old labels activated by the current
+batch. That interpretation motivates a different, class-balanced read
+candidate; it does not authorise altering QECM's fixed design.
+
