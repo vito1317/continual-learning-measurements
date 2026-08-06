@@ -21,3 +21,10 @@ read path, not learning efficacy.
 The next authorised action is one paired R50 seed through the unchanged
 training harness.
 
+## 2026-08-06 — One-seed R50 smoke passed
+
+The fixed seed-0 full training path returned `gauss-r16=0.6778` and
+`cbgr-r16=0.6837` (+0.0059) at identical 7,376,000-byte storage. This is an
+implementation smoke rather than a statistical result. It authorises the
+fixed paired ten-seed R50 arm and no modification to the candidate.
+
