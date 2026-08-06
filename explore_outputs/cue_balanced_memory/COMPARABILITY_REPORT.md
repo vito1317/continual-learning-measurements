@@ -17,11 +17,11 @@ by that batch; all other labels return the baseline first draw.
 
 CBGR performs one detached current-batch head pass and extra Gaussian sampling
 for cued labels. It claims byte equality, not compute equality. Runtime is
-reported with results.
+reported with results. Observed end-to-end seed durations average about 3.2x
+the baseline on R50 and 4.7x on ViT-B/16.
 
 ## Statistical decision
 
 Candidate minus baseline is computed seed by seed. A two-sided paired t-test
 over ten fixed seeds and a +0.003 final-accuracy threshold jointly determine
 the pass/fail decision.
-

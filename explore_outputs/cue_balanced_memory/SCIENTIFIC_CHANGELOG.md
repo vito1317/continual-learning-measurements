@@ -36,3 +36,11 @@ The smoke gain did not replicate. R50 fails the success rule but is a
 high-variance null rather than a decisive directional failure, so the
 pre-authorised ViT-B/16 arm remains necessary before closing Campaign I.
 
+## 2026-08-06 — ViT-B/16 arm completed and campaign closed
+
+Across paired seeds 0--9, CBGR changes ViT-B/16 final accuracy by +0.00149
+against `gauss-r16` (SD 0.00204, two-sided paired \(t=2.3117\),
+\(p=0.0461\)). The effect is directionally positive but misses both
+pre-registered success conditions: +0.003 accuracy and \(p<0.01\). Campaign I
+is closed without a candidate-count, similarity, or activation-rule sweep.
+
